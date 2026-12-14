@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.4.0.exe",
-  "sha256": "272f1454875e511f2a679ce2f609571d46f37ecdfeb503b3101c76b3387292dc",
-  "notes": "Configurações sem travar; arrastar o letreiro para o vídeo; troca automática de câmeras (AUTO); contagem regressiva e relógio na imagem de espera; barra de estado; bateria e temperatura dos celulares; desconectar celular de verdade; exportar/importar configurações; app do celular 0.4.0."
+  "version": "1.5.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.5.0.exe",
+  "sha256": "58ddd7f68ea63259d81e1ab1b146f8cf45b6c654c6ae104e1020ab2195fe078b",
+  "notes": "Câmera na janelinha (PiP) e lado a lado; rodapé com frases, relógio e modelos de cor; procurar câmeras Wi-Fi na rede; imagem some quando o celular desconecta; app do celular 0.5.0."
 }
