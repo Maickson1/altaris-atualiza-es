@@ -1,1 +1,6 @@
-{"version":"1.2.1","url":"https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.2.1.exe","sha256":"9b5feacaf421f1fdeb225259a7c1c98d6850dfea5c4c205d05674cc205d15272","notes":"Mixer de áudio, botões TRANSMITIR e GRAVAR no topo, página Celulares, renomear câmeras e atualização automática do PC e dos celulares."}
+{
+  "version": "1.3.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.3.0.exe",
+  "sha256": "2c8f290192b9c6671354e86364a46de233f4ece5a3eca8bd969647e01b07d71f",
+  "notes": "Câmeras USB e IP (RTSP) com controle PTZ (ONVIF e VISCA) pelas setas do teclado; letreiro com 8 modelos e animações; texto rolante no rodapé; tema claro e escuro; transmitir em vários destinos; configurações em janela normal e mais rápidas."
+}
