@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.6.0.exe",
-  "sha256": "93d8efc39f55748fe97eaa9b2fc835404d48f75786f8e5318e6feb804cb28d6b",
-  "notes": "Ajustar a área do telão (X, Y e tamanho, com grade ao vivo no projetor). Celulares podem achar o PC na lista da rede e pedir para entrar; o PC mostra Permitir/Recusar. App dos celulares 0.6.0."
+  "version": "1.7.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.7.0.exe",
+  "sha256": "c737346e5286d8d6c06e811708279e2f770df7f9c2186228146bbc943c77564f",
+  "notes": "Nova aba Projeção: Bíblia (Bíblia Livre e Almeida 1911, importar outras), letras de músicas, lista do culto, telão ao vivo e legenda na transmissão. Aviso claro quando o Windows bloquear a atualização."
 }
