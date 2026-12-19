@@ -1,6 +1,6 @@
 {
-  "version": "1.5.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.5.0.exe",
-  "sha256": "58ddd7f68ea63259d81e1ab1b146f8cf45b6c654c6ae104e1020ab2195fe078b",
-  "notes": "Câmera na janelinha (PiP) e lado a lado; rodapé com frases, relógio e modelos de cor; procurar câmeras Wi-Fi na rede; imagem some quando o celular desconecta; app do celular 0.5.0."
+  "version": "1.6.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.6.0.exe",
+  "sha256": "93d8efc39f55748fe97eaa9b2fc835404d48f75786f8e5318e6feb804cb28d6b",
+  "notes": "Ajustar a área do telão (X, Y e tamanho, com grade ao vivo no projetor). Celulares podem achar o PC na lista da rede e pedir para entrar; o PC mostra Permitir/Recusar. App dos celulares 0.6.0."
 }
