@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.8.0.exe",
-  "sha256": "a1b18799e5b5c5f7fd80cc819c2ca0f7aa438c3b2d089b75e12a1c71518b2559",
-  "notes": "Projeção nova: Bíblia em blocos coloridos com capítulos e versículos (digite jo316 e Enter), busca de letras na internet já dividida em telas, temas com foto ou vídeo de fundo e transições (cascata, subir, zoom, aleatória...)."
+  "version": "1.9.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.9.0.exe",
+  "sha256": "06f5fa396f534c0d62ab66f9a39a25966dccd6c048eeade7d6c0de0dc1c1a861",
+  "notes": "Prévia fixa no alto ao editar letreiro, texto rolante, logo e temas. Imagem de espera com vídeo. Lista de telas sem piscar ao passar letras e versículos. Música apagada sai do meio. Nova aba Mídia (fotos e vídeos com repetição e som). Leva o app do celular 0.7.0."
 }
