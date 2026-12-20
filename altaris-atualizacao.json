@@ -1,6 +1,6 @@
 {
-  "version": "1.7.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.7.0.exe",
-  "sha256": "c737346e5286d8d6c06e811708279e2f770df7f9c2186228146bbc943c77564f",
-  "notes": "Nova aba Projeção: Bíblia (Bíblia Livre e Almeida 1911, importar outras), letras de músicas, lista do culto, telão ao vivo e legenda na transmissão. Aviso claro quando o Windows bloquear a atualização."
+  "version": "1.8.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.8.0.exe",
+  "sha256": "a1b18799e5b5c5f7fd80cc819c2ca0f7aa438c3b2d089b75e12a1c71518b2559",
+  "notes": "Projeção nova: Bíblia em blocos coloridos com capítulos e versículos (digite jo316 e Enter), busca de letras na internet já dividida em telas, temas com foto ou vídeo de fundo e transições (cascata, subir, zoom, aleatória...)."
 }
