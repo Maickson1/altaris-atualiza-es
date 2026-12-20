@@ -1,6 +1,6 @@
 {
-  "version": "1.11.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.11.0.exe",
-  "sha256": "3cef52867d95100975778b1f72fccbccdc6697f055eab188a0c72f6a15458b52",
-  "notes": "Novo app Altaris Controller: controle músicas, Bíblia, mídia e as cenas de iluminação pelo celular. O instalador já leva o app."
+  "version": "1.11.1",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.11.1.exe",
+  "sha256": "86790431ae17e29ee76d19438b3c98ef69b2137b30a1d14946b4e81a00103640",
+  "notes": "Corrige o erro \"Parameter is not valid\" na Mídia ao voltar para um vídeo depois de mostrar uma imagem (as prévias ficavam com um X vermelho)."
 }
