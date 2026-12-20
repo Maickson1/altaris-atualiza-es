@@ -1,6 +1,6 @@
 {
-  "version": "1.11.1",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.11.1.exe",
-  "sha256": "86790431ae17e29ee76d19438b3c98ef69b2137b30a1d14946b4e81a00103640",
-  "notes": "Corrige o erro \"Parameter is not valid\" na Mídia ao voltar para um vídeo depois de mostrar uma imagem (as prévias ficavam com um X vermelho)."
+  "version": "1.12.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.12.0.exe",
+  "sha256": "32ecc4af75a1f37f024b294737e2346e7677440a2f89214f82825793e6afeccf",
+  "notes": "Altaris Controller 1.1.0: envie fotos e vídeos do celular direto para a Mídia do programa."
 }
