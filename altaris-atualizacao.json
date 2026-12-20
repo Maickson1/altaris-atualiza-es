@@ -1,6 +1,6 @@
 {
-  "version": "1.15.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.15.0.exe",
-  "sha256": "9af3b83b47d2e18a9c008ebdec42a3d2012ebe599ab0f65637fc412d4ee0405b",
-  "notes": "Letra na transmissão como legenda (estilos, posição, cores; músicas e/ou Bíblia). Tela de retorno para o palco (letra atual, próxima e horário) em outra tela ou no navegador da TV/tablet. Imagem quadriculada no ajuste do telão."
+  "version": "1.16.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.16.0.exe",
+  "sha256": "e25ad17784fcf83eaa9933880d13defcf2353701a4495d43e175feeade58c764",
+  "notes": "Mapeamento do telão: dois projetores com a emenda suavizada (blending), projeção mapeada pelos 4 cantos e canvas dividido em painéis de LED, com imagem quadriculada de teste. Configurações › Geral › Mapeamento, blending e LED."
 }
