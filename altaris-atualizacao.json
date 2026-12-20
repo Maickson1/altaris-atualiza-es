@@ -1,6 +1,6 @@
 {
-  "version": "1.10.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.10.0.exe",
-  "sha256": "402c66834fe95386959bfde3f8490b2f39fc9c4534c9f9a593e2a0bf258cf844",
-  "notes": "Nova aba Iluminação (DMX): PAR LED, moving heads, ribaltas, cowbells, strobos e fumaça no mapa 3D do palco, com o endereço DMX de cada aparelho. Cores, intensidade, strobo, pan/tilt, mirar no palco, 20 modos prontos, cenas e sequências ilimitadas com TAP. A luz pode acompanhar a cor do telão. Interfaces USB (Enttec Pro, Open DMX), Art-Net e sACN."
+  "version": "1.10.1",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.10.1.exe",
+  "sha256": "b612200a8a7b325b53c4b7a036a487d59a5242f62f607b810cb5e798e53ffb50",
+  "notes": "Vídeos e imagens da aba Mídia tocam no próprio computador, mesmo com o telão fechado: a prévia No telão e o meio mostram o vídeo rodando, sincronizado com o telão."
 }
