@@ -1,6 +1,6 @@
 {
-  "version": "1.14.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.14.0.exe",
-  "sha256": "d8c583b1ffc13e846c7383e0f1ea61ae58c398c547902ecdcb91a2ead6737098",
-  "notes": "Temas: galeria com prévia, crie quantos quiser (degradê, foto, vídeo, tarja atrás da letra) e escolha o tema de cada música em cima das telas. Biblioteca de vídeos em loop prontos e os seus. Quebra de páginas: estrofes e versículos por tela."
+  "version": "1.14.1",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.14.1.exe",
+  "sha256": "f3dda791ad5a8a9718215baec814c20ebcba0fc5717d89271901c7f06b2f9581",
+  "notes": "Prévia do vídeo no Altaris Controller mais fluida (até 25 quadros por segundo) e Controller 1.3.0 para os celulares. Inclui tudo da 1.14.0: temas, biblioteca de loops e quebra de páginas."
 }
