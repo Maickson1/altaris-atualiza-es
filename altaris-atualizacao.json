@@ -1,6 +1,6 @@
 {
-  "version": "1.13.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.13.0.exe",
-  "sha256": "8b3c13db3f9e748266fc3891f40733ce1f6ebd476b81587f57be98a6c1a7307c",
-  "notes": "Lyric videos: escolha a música, clique em Lyric video, ponha o mp3 e o programa monta a letra animada com fundo que reage ao som. Tempo da internet, marcado no ritmo ou automático. Toca no telão ou salva MP4."
+  "version": "1.14.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.14.0.exe",
+  "sha256": "d8c583b1ffc13e846c7383e0f1ea61ae58c398c547902ecdcb91a2ead6737098",
+  "notes": "Temas: galeria com prévia, crie quantos quiser (degradê, foto, vídeo, tarja atrás da letra) e escolha o tema de cada música em cima das telas. Biblioteca de vídeos em loop prontos e os seus. Quebra de páginas: estrofes e versículos por tela."
 }
