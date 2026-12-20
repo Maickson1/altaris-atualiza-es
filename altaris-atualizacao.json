@@ -1,6 +1,6 @@
 {
-  "version": "1.10.1",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.10.1.exe",
-  "sha256": "b612200a8a7b325b53c4b7a036a487d59a5242f62f607b810cb5e798e53ffb50",
-  "notes": "Vídeos e imagens da aba Mídia tocam no próprio computador, mesmo com o telão fechado: a prévia No telão e o meio mostram o vídeo rodando, sincronizado com o telão."
+  "version": "1.11.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.11.0.exe",
+  "sha256": "3cef52867d95100975778b1f72fccbccdc6697f055eab188a0c72f6a15458b52",
+  "notes": "Novo app Altaris Controller: controle músicas, Bíblia, mídia e as cenas de iluminação pelo celular. O instalador já leva o app."
 }
