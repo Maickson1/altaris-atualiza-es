@@ -1,6 +1,6 @@
 {
-  "version": "1.17.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.17.0.exe",
-  "sha256": "e272bf925acd8681e1c9fb7e6017dd397aeed60edfa0fd66f9ab510d87e9c29c",
-  "notes": "Fundos animados gerados pelo ALTARIS (lava, ondas, aurora, luzes, nebulosa, raios de luz) com velocidade, tamanho, brilho, quantidade e cores mudando ao vivo no telão. Botão \"Fundo animado\" na aba Projeção. Também traz o mapeamento, blending e painéis de LED da 1.16."
+  "version": "1.18.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.18.0.exe",
+  "sha256": "360036b49e9083fc6cd1843001d3ac3b36356f433fc571c75205d5356f3fa2eb",
+  "notes": "14 fundos animados novos (água, fogo, vento, nuvens, estrelas, galáxia, fumaça, seda, chuva, neve, poeira dourada, luz do céu, mar profundo, tinta) e os antigos mais nítidos; Letra customizada: fundo por estrofe, troca ao passar a tela; projeção mapeada com grade para superfícies curvas; Ajustes do telão na aba Projeção; iluminação: TAP pisca no ritmo e o telão do mapa 3D mostra a projeção; barras de rolagem, campos e seletores no visual do app."
 }
