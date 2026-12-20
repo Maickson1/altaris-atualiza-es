@@ -1,6 +1,6 @@
 {
-  "version": "1.9.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.9.0.exe",
-  "sha256": "06f5fa396f534c0d62ab66f9a39a25966dccd6c048eeade7d6c0de0dc1c1a861",
-  "notes": "Prévia fixa no alto ao editar letreiro, texto rolante, logo e temas. Imagem de espera com vídeo. Lista de telas sem piscar ao passar letras e versículos. Música apagada sai do meio. Nova aba Mídia (fotos e vídeos com repetição e som). Leva o app do celular 0.7.0."
+  "version": "1.9.1",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.9.1.exe",
+  "sha256": "79957f0b7fad010bb9984dbc3fa19efd30b6c4d3a5a916ce9410a5d73737b003",
+  "notes": "Player de mídia no meio da tela: tocar/pausar, parar, voltar/avançar 10 s, barra de tempo, repetir, sem som e volume. Ao trocar de aba (Músicas, Bíblia, Mídia), o meio mostra o conteúdo da aba."
 }
