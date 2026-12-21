@@ -1,6 +1,6 @@
 {
-  "version": "1.19.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.19.0.exe",
-  "sha256": "1f398ce55691f1ef4320fa6ab75a528c29a018a6d640cdd8666e945985e0043f",
-  "notes": "Fundos animados desenhados pela placa de vídeo, no tamanho real do telão (até 4K), nítidos e sem travar; os 6 primeiros voltaram ao visual da 1.17; prévias do programa mais leves."
+  "version": "1.20.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.20.0.exe",
+  "sha256": "fc334f872c9b5d20223224ba6ff8efb9ea2c7b94e72d26afe0dba6ae0d61324d",
+  "notes": "Visual novo, mais profissional. Fundos animados: Fogo, Fumaça, Nuvens e Água mais suaves; 5 novos (Pôr do sol, Gradiente vivo, Cruz de luz, Vitral, Linhas de luz); novos controles: suavidade, escurecer para a letra, reagir ao som, espelhado e vai e volta. Correções: letras da internet, telão no mapa da iluminação, linhas brancas ao abrir e trocar o tema."
 }
