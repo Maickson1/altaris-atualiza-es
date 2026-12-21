@@ -1,6 +1,6 @@
 {
-  "version": "1.20.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.20.0.exe",
-  "sha256": "fc334f872c9b5d20223224ba6ff8efb9ea2c7b94e72d26afe0dba6ae0d61324d",
-  "notes": "Visual novo, mais profissional. Fundos animados: Fogo, Fumaça, Nuvens e Água mais suaves; 5 novos (Pôr do sol, Gradiente vivo, Cruz de luz, Vitral, Linhas de luz); novos controles: suavidade, escurecer para a letra, reagir ao som, espelhado e vai e volta. Correções: letras da internet, telão no mapa da iluminação, linhas brancas ao abrir e trocar o tema."
+  "version": "1.21.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.21.0.exe",
+  "sha256": "840b33b022ee292d56f9ebba3a07f5489dfe85d4450444aa7485b65ae19e7932",
+  "notes": "Telão não trava mais ao abrir janelas (nem a projeção e a transmissão). Movimento dos fundos animados nas prévias, no celular e no telão da iluminação. Uma tela só para ajustar a projeção: cantos, bordas curvas, arredondar cantos arrastando e blending de 2 ou 3 projetores, ao vivo no telão. Barra das janelas escura. Animações mais lisas."
 }
