@@ -1,6 +1,6 @@
 {
-  "version": "1.21.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.21.0.exe",
-  "sha256": "840b33b022ee292d56f9ebba3a07f5489dfe85d4450444aa7485b65ae19e7932",
-  "notes": "Telão não trava mais ao abrir janelas (nem a projeção e a transmissão). Movimento dos fundos animados nas prévias, no celular e no telão da iluminação. Uma tela só para ajustar a projeção: cantos, bordas curvas, arredondar cantos arrastando e blending de 2 ou 3 projetores, ao vivo no telão. Barra das janelas escura. Animações mais lisas."
+  "version": "1.22.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.22.0.exe",
+  "sha256": "f4a87b7637522524abfca853eed6e106ed8a955257e38626627c327a47ad932f",
+  "notes": "Otimização para PC fraco: telão monta cada quadro muito mais rápido e vai direto para a tela, vídeo no ar pausa o fundo animado, prévias mais leves, Configurações sem travar e modo leve automático (Configurações › Geral › Desempenho). Vídeos abertos pela placa de vídeo."
 }
