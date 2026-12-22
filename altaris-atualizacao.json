@@ -1,6 +1,6 @@
 {
-  "version": "1.22.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-1.22.0.exe",
-  "sha256": "f4a87b7637522524abfca853eed6e106ed8a955257e38626627c327a47ad932f",
-  "notes": "Otimização para PC fraco: telão monta cada quadro muito mais rápido e vai direto para a tela, vídeo no ar pausa o fundo animado, prévias mais leves, Configurações sem travar e modo leve automático (Configurações › Geral › Desempenho). Vídeos abertos pela placa de vídeo."
+  "version": "2.0.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.0.0.exe",
+  "sha256": "1f5c78cb1a35c7c1a0dae17d439abca2c4ffbb18594e6c579b9fe58a76dfdfa3",
+  "notes": "Interface nova em todo o programa, com menus, tema claro ou escuro e cor de destaque. Novidades: Monitor com avisos e relatório da sessão, verificação antes de entrar no ar, marcadores, modo prévia e programa, busca de comandos (Ctrl+K), atalhos configuráveis, perfis, cópias de segurança e bloqueio da mesa. A gravação e a transmissão começam muito mais rápido e parar de gravar não trava mais a tela."
 }
