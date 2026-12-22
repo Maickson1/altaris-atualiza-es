@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.2.0.exe",
-  "sha256": "c4611bc316f625af20798da25e69c24c2d3f3adfed7f2a68e0fac9f23c62fdc3",
-  "notes": "Sessões: vários PCs trabalhando juntos, cada um na sua parte (transmissão, projeção ou iluminação). A tela inicial pergunta se o PC trabalha sozinho, cria ou procura uma sessão. Na aba Controles, quem criou a sessão escolhe onde cada PC e cada celular mexe. Altaris Controller 1.4 com os efeitos de luz e o visual novo. Corrigido: em PC fraco, a imagem da gravação e da live podia ficar parada."
+  "version": "2.3.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.3.0.exe",
+  "sha256": "60996f886e82b679396bb09b0e33c275635682b1f6be55eb56d63af725f78b2a",
+  "notes": "Projeção mapeada: escolha o que cada tela mostra e em qual delas vai a letra, que agora sai inteira. Dá para arredondar os cantos de cada tela. O palco 3D da iluminação mostra os recortes do mapeamento e segue o tamanho em metros do telão. Iluminação: Delete ou Backspace apagam, Ctrl+C e Ctrl+V copiam e colam, Ctrl+Z desfaz. 720p e 1080p só na aba Transmissão. Corrigido o tranco ao passar o mouse nas listas de opções."
 }
