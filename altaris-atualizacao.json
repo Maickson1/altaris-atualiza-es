@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.1.0.exe",
-  "sha256": "4e9e5f053b7063a3f3bdd9bd36b7230c49a9fbc9baa91033d4cd0f1452f68ba4",
-  "notes": "Iluminação nova: sem trancos, 42 efeitos prontos e mistura de dois ao mesmo tempo, luz que acompanha de verdade a cor do telão, arraste dos movings na hora, telão ao vivo no palco 3D, estrobo que pisca também no telão sem esconder a projeção, e o Piloto automático, que cuida da luz sozinho pelo som e pelo que está no telão."
+  "version": "2.2.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.2.0.exe",
+  "sha256": "c4611bc316f625af20798da25e69c24c2d3f3adfed7f2a68e0fac9f23c62fdc3",
+  "notes": "Sessões: vários PCs trabalhando juntos, cada um na sua parte (transmissão, projeção ou iluminação). A tela inicial pergunta se o PC trabalha sozinho, cria ou procura uma sessão. Na aba Controles, quem criou a sessão escolhe onde cada PC e cada celular mexe. Altaris Controller 1.4 com os efeitos de luz e o visual novo. Corrigido: em PC fraco, a imagem da gravação e da live podia ficar parada."
 }
