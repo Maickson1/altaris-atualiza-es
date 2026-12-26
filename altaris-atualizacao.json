@@ -1,6 +1,6 @@
 {
-  "version": "2.6.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.6.0.exe",
-  "sha256": "1df39cbbba43782c594ee9ac11d49cca03bb41e965115256d44b676ef10949ae",
-  "notes": "Linhas por tela no lugar de estrofes por tela: escolha quantas linhas da letra saem de cada vez e aperte Lembrar para valer também nas próximas músicas (também em Configurações, Temas e Bíblia). Letra animada com 19 estilos novos e 29 fontes novas, e em vários deles as letras continuam se mexendo depois de entrar. Fundos animados com 18 formas de movimento e 20 tipos de partículas; cada fundo já vem com a que combina, como folhas na floresta, e você troca quando quiser."
+  "version": "2.7.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.7.0.exe",
+  "sha256": "6c6e2c15f95e2a01ab5cbd17d9981ea0fff829d9eb667bb7987ab801e5cc94e8",
+  "notes": "Mixer do telão: junte dois fundos animados que mexem um no outro, com a câmera no meio, e guarde as suas misturas. 16 fundos novos: 8 gradientes e 8 feitos com as palavras que você escreve. Passagem gradual entre músicas, temas, Bíblia, fotos e vídeos, com o tempo que você escolher. Na Mídia, o primeiro clique mostra a prévia e o segundo, ou Apresentar, manda para o telão; no celular também (Controller 1.6, com a logo corrigida). Fonte da letra e da Bíblia escolhida na hora. Corrigidos: palavras de destaque da letra personalizada e o telão que aparecia por trás do palco 3D."
 }
