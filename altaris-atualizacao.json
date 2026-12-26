@@ -1,6 +1,6 @@
 {
-  "version": "2.7.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.7.0.exe",
-  "sha256": "6c6e2c15f95e2a01ab5cbd17d9981ea0fff829d9eb667bb7987ab801e5cc94e8",
-  "notes": "Mixer do telão: junte dois fundos animados que mexem um no outro, com a câmera no meio, e guarde as suas misturas. 16 fundos novos: 8 gradientes e 8 feitos com as palavras que você escreve. Passagem gradual entre músicas, temas, Bíblia, fotos e vídeos, com o tempo que você escolher. Na Mídia, o primeiro clique mostra a prévia e o segundo, ou Apresentar, manda para o telão; no celular também (Controller 1.6, com a logo corrigida). Fonte da letra e da Bíblia escolhida na hora. Corrigidos: palavras de destaque da letra personalizada e o telão que aparecia por trás do palco 3D."
+  "version": "2.8.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.8.0.exe",
+  "sha256": "c42e49003df70b6f1f13c01f62083f2010706f597f519b97039562372a0c5f01",
+  "notes": "Aba Macros: monte uma sequência de ações para o programa inteiro (telão, letra, Bíblia, mídia, câmeras, transmissão e luz) ligando blocos. Começa no botão Iniciar agora, por uma tecla, pelo celular ou sozinha no dia e hora marcados, com segundos.\nContagem regressiva no telão com 8 estilos, com a luz piscando enquanto conta e strobo no final.\n7 macros prontas, entre elas a Virada de ano.\n10 fundos novos em que você escreve a palavra.\nMixer com dois fundos mais leve.\nAltaris Controller 1.7.0: botões das macros no celular."
 }
