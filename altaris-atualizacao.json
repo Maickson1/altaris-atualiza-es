@@ -1,6 +1,6 @@
 {
-  "version": "2.5.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.5.0.exe",
-  "sha256": "4e52c55680ffdf45f2f7d000d985cce7e5327a81bce2940dd41de82804be378a",
-  "notes": "Letra animada de verdade no telão: 18 estilos com fontes, cores e entradas diferentes, que mudam a cada estrofe e destacam a palavra mais forte. Você escolhe Normal ou Animada em cada música, na Bíblia ou para tudo (Projeção, opção Letra, e Configurações). A janela Letra personalizada foi refeita, com prévia ao vivo. 10 fundos animados novos: Porta de luz, Gotas no vidro, Vidro canelado, Líquido perolado, Aurora no lago, Floresta ao amanhecer, Ramos de ouro, Gruta de cristais, Lanternas no céu e Noite de Belém. Trocar de fundo ficou mais leve e gasta menos memória."
+  "version": "2.6.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.6.0.exe",
+  "sha256": "1df39cbbba43782c594ee9ac11d49cca03bb41e965115256d44b676ef10949ae",
+  "notes": "Linhas por tela no lugar de estrofes por tela: escolha quantas linhas da letra saem de cada vez e aperte Lembrar para valer também nas próximas músicas (também em Configurações, Temas e Bíblia). Letra animada com 19 estilos novos e 29 fontes novas, e em vários deles as letras continuam se mexendo depois de entrar. Fundos animados com 18 formas de movimento e 20 tipos de partículas; cada fundo já vem com a que combina, como folhas na floresta, e você troca quando quiser."
 }
