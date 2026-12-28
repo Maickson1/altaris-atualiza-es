@@ -1,6 +1,6 @@
 {
-  "version": "2.9.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-2.9.0.exe",
-  "sha256": "479f26f3e3bdf76b8ae92868b19e3304ff58156164f1b0a326303fda10f98175",
-  "notes": "Telão com mais qualidade: agora é desenhado direto pela placa de vídeo, na resolução da TV, e a câmera do celular passa mais lisa.\nPrévias dos fundos animados mais lisas no PC, no palco 3D e no Altaris Controller.\nNDI: receba câmeras NDI e mande a transmissão, o telão ou só a letra com fundo transparente (Configurações › NDI).\nMIDI: comande macros, câmeras, luzes e volumes com um controlador (Configurações › MIDI).\nMacros: 40 blocos novos, 7 macros prontas novas e a caixa de blocos separada por segmento.\nAltaris Controller 1.8.0: responda pelo celular às perguntas das macros."
+  "version": "3.0.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.0.0.exe",
+  "sha256": "7dfc2187ba0ce23387e521aa59afb1db352cda1dd134bc2fe985cf9acaa5e365",
+  "notes": "Abertura nova: o ALTARIS procura, baixa e instala a versão nova antes de entrar, com a logo sendo montada na tela.\nMúsicas com partes: marque refrão, pré-refrão e ponte. As falas do cantor saem da letra sozinhas.\nMacros e luz sabem em que parte da música você está, e a condição Se aceita até três perguntas.\n11 estilos novos de letra, e cada palavra marcada ganha um destaque diferente.\nVídeos entram no telão mais rápido, e a lista de aparelhos da luz não pisca mais.\nController 1.9.0 e Câmera 0.8.0 com a mesma abertura."
 }
