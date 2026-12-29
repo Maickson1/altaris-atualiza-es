@@ -48,7 +48,7 @@ function corre(el,ms){if(el.anda){el.anda.cancel();el.anda=null}if(ms&&el.animat
   function aplica(){C.forEach(function(c){c.r.style.setProperty('--v',(+c.r.value+60)/72*100+'%');c.db.textContent=c.mudo.getAttribute('aria-pressed')==='true'?'mudo':dbs(+c.r.value)});if(ctx){ga.gain.setTargetAtTime(fator(C[0]),ctx.currentTime,.02);gb.gain.setTargetAtTime(fator(C[1]),ctx.currentTime,.02)}}
   C.forEach(function(c){c.r.addEventListener('input',aplica);c.r.addEventListener('dblclick',function(){c.r.value=0;aplica()});c.mudo.addEventListener('click',function(){c.mudo.setAttribute('aria-pressed',c.mudo.getAttribute('aria-pressed')!=='true');aplica()});c.pico.addEventListener('click',function(){c.pico.classList.remove('on')})});
   function monta(){
-    ctx=new (window.AudioContext||window.webkitAudioContext)(); fonte=new Audio('som/louvor.m4a'); fonte.loop=true;
+    ctx=new (window.AudioContext||window.webkitAudioContext)(); fonte=new Audio('som/louvor.mp3'); fonte.loop=true;
     var f=ctx.createMediaElementSource(fonte); ga=ctx.createGain(); gb=ctx.createGain(); atr=ctx.createDelay(1); aa=dois(); ab=dois();
     f.connect(ga); ga.connect(aa.e); ga.connect(atr); atr.connect(gb); gb.connect(ab.e); gb.connect(ctx.destination); atr.delayTime.value=atraso/1000; aplica();
   }
