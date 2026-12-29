@@ -20,7 +20,7 @@ a{color:inherit}
 .pular{position:fixed;left:16px;top:-60px;z-index:50;background:#fff;color:#000;padding:10px 16px;border-radius:8px}
 .pular:focus{top:12px}
 :focus-visible{outline:2px solid #6cb0ff;outline-offset:4px;border-radius:6px}
-main,.rodape{position:relative;z-index:1}
+main{position:relative;z-index:1}
 
 /* brilho que segue o mouse: cor chapada com mascara redonda, para a cor poder mudar devagar */
 .brilho{position:fixed;z-index:0;left:-520px;top:-520px;width:1040px;height:1040px;pointer-events:none;background:var(--luz);opacity:0;transition:background-color 1.6s,opacity .8s;-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.45) 30%,rgba(0,0,0,.12) 65%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.45) 30%,rgba(0,0,0,.12) 65%,transparent);will-change:transform}
@@ -42,7 +42,7 @@ main,.rodape{position:relative;z-index:1}
 .topo nav{display:flex;gap:6px;margin-inline:auto}
 .topo nav a{padding:10px 14px;text-decoration:none;color:var(--fraco);font-size:16px;transition:color .2s}
 .topo nav a:hover{color:#fff}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:#fff;color:#0a0b0d;font:500 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,scale .2s}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:#fff;color:#0a0b0d;font:500 17px/1.2 Hanken,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s,scale .2s}
 .bt:hover{background:#dfe9f6}.bt:active{scale:.97}
 .bt-p{min-height:44px;padding:0 18px;font-size:16px}
 .bt-s{min-height:46px;padding:0 20px;background:#242932;color:#fff}.bt-s:hover{background:#333a46}
@@ -51,11 +51,6 @@ main,.rodape{position:relative;z-index:1}
 .seta:hover::after{translate:5px 0}
 .acoes{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center}
 
-/* capa */
-.capa{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:min(68svh,660px);padding:104px var(--lado) 44px}
-.capa h1{max-width:12.5em}
-.aviso{color:var(--fraco);font-size:16px;margin-bottom:22px}
-.guia{font-size:clamp(18px,1.6vw,23px);color:var(--fraco);margin:22px 0 30px}
 
 /* foto do culto: o telao da foto e o do ALTARIS */
 .palco{height:175vh;height:175svh}
@@ -82,19 +77,6 @@ main,.rodape{position:relative;z-index:1}
 .cabeca h2{max-width:9em}
 .cabeca p,.centro>p,.controle p{color:var(--fraco);font-size:clamp(18px,1.5vw,22px);max-width:30em}
 .centro>p{margin:20px auto 0}
-/* programa: a tela troca conforme a rolagem */
-.programa{height:460vh}
-.programa .fixo{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px);padding-top:70px;overflow:visible}
-.passos{position:relative;display:grid;align-content:center;grid-template-columns:minmax(220px,28%) 1fr;column-gap:4vw;min-height:min(60vh,38vw)}
-.passos li{grid-column:1;padding:clamp(8px,1.5vh,16px) 0;color:#6f7782;transition:color .5s}
-.passos h3{font-size:clamp(22px,2vw,30px);cursor:pointer}
-.passos p{font-size:17px;color:var(--fraco);max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--curva),opacity .5s,margin .5s}
-.passos figure{position:absolute;right:0;top:50%;width:min(68%,100vh);border-radius:14px;overflow:hidden;opacity:0;translate:0 calc(-50% + 60px);scale:.96;transition:opacity .55s,translate .9s var(--curva),scale .9s var(--curva);box-shadow:0 0 0 1px var(--linha),0 40px 90px -30px #000}
-.passos .foi figure{translate:0 calc(-50% - 60px)}
-.passos .aqui{color:#fff}
-.passos .aqui p{max-height:6em;opacity:1;margin-top:6px}
-.passos .aqui figure{opacity:1;translate:0 -50%;scale:1}
-.linha{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px}
 
 /* letras */
 .letras{padding-block:clamp(110px,17vh,200px);overflow:clip}
@@ -280,18 +262,7 @@ span.k{cursor:default}
 .ap-abas button{letter-spacing:-.01em;display:grid;justify-items:center;gap:4px;min-height:58px;padding:9px 0 0;border:0;background:none;color:#959aa2;font:500 10px/1 Roboto,Hanken,sans-serif;cursor:pointer}
 .ap-abas [aria-selected=true]{color:#fff}.ap-abas [aria-selected=true] .ic{color:#5ea6e6}
 
-/* baixar */
-.arquivos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(44px,7vh,76px)}
-.arquivos li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:28px;border-radius:18px;background:radial-gradient(420px circle at var(--mx,-600px) var(--my,-600px),rgba(70,140,255,.17),transparent 70%),var(--cartao)}
-.arquivos li>div{margin-bottom:auto}
-.arquivos img{height:30px;width:auto}
-.arquivos h3{font-size:24px}
-.arquivos p{color:var(--fraco);font-size:16px;margin-top:4px}
-.arquivos .pc{grid-column:1/-1;flex-direction:row;align-items:center;gap:30px;padding:clamp(28px,3.4vw,48px)}
-.arquivos .pc>div{margin:0 auto 0 0}
-.arquivos .pc img{height:auto;width:104px}
-.arquivos .pc h3{font-size:clamp(26px,2.8vw,40px)}
-.futuro h3{color:var(--fraco)}
+/* perguntas */
 .perguntas{max-width:860px;margin:clamp(60px,10vh,110px) auto 0}
 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;font-size:clamp(19px,1.6vw,23px);font-weight:500;cursor:pointer;list-style:none;border-bottom:1px solid var(--linha)}
 summary::-webkit-details-marker{display:none}
@@ -301,9 +272,6 @@ details>div{padding:18px 0 26px;color:var(--fraco);max-width:42em}
 details p+p{margin-top:12px}
 details b{color:var(--tx);font-weight:500}
 
-.rodape{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:36px 44px;border-top:1px solid var(--linha);color:var(--fraco);font-size:15px}
-.rodape .marca{color:var(--tx)}
-.rodape p:last-child{max-width:52em}
 
 /* funcoes: a tela real do programa aproxima da funcao escolhida */
 .fn{scroll-margin-top:-74px;padding-block:96px clamp(90px,14vh,160px)}
@@ -401,8 +369,6 @@ details b{color:var(--tx);font-weight:500}
 @font-face{font-family:Bangers;src:url(../fontes/bangers.woff2);font-display:swap}
 
 /* contagem para o domingo, como a do telao */
-.bx-topo{display:grid;grid-template-columns:1fr auto;gap:40px 6vw;align-items:end}
-.bx-topo p{color:var(--fraco);font-size:clamp(18px,1.5vw,22px);margin-top:18px}
 .conta p{margin:0 0 14px;color:#fff}
 .conta-n{display:flex;gap:10px}
 .conta-n span{display:grid;justify-items:center;gap:8px;padding:12px 16px 12px;border-radius:14px;background:#0f1115;box-shadow:inset 0 0 0 1px #2a2f38}
@@ -457,16 +423,6 @@ dialog::backdrop{background:rgba(4,5,7,.72)}
 @keyframes pulsa{50%{opacity:.55}}
 
 @media(max-width:940px){
-  .programa{height:auto;padding-block:20px}
-  .programa .fixo{position:static;height:auto;padding-top:0;gap:44px}
-  .passos{display:block}
-  .passos li{color:#fff;padding:0 0 54px}
-  .passos h3{cursor:auto}
-  .passos p,.passos li.aqui p{max-height:none;opacity:1;margin:6px 0 18px}
-  .passos figure,.passos .foi figure,.passos .aqui figure{position:static;width:auto;opacity:1;translate:none;scale:none;border-radius:12px;box-shadow:0 0 0 1px var(--linha)}
-  .passos figure img{width:100%;height:auto}
-  .arquivos{grid-template-columns:1fr 1fr}
-  .futuro{grid-column:1/-1}
 }
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .palco{height:auto}
@@ -478,12 +434,8 @@ dialog::backdrop{background:rgba(4,5,7,.72)}
 }
 @media(max-width:760px){
   body{font-size:17px}
-  .capa{min-height:0;padding:130px var(--lado) 48px}
   .cabeca{grid-template-columns:1fr}
   .fila img{width:62vw}
-  .arquivos{grid-template-columns:1fr}
-  .arquivos .pc{flex-direction:column;align-items:flex-start;gap:20px}
-  .arquivos .bt{width:100%}
   .bt-p{width:auto!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}.bt:active{scale:none}}
@@ -527,7 +479,6 @@ dialog::backdrop{background:rgba(4,5,7,.72)}
   .fn-lista button{background:#22252a;padding:8px 12px;font-size:16px}
   .cm-topo{grid-template-columns:1fr}
   .cm-dentro{min-height:max(96svh,720px)}
-  .bx-topo{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   .fn-busca kbd{display:none}.fn-busca{width:100%}

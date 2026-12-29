@@ -1,0 +1,251 @@
+{
+ "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
+ "arquivos": {
+  "pc": {
+   "versao": "3.0.1",
+   "data": "2026-12-28",
+   "bytes": 92501444,
+   "sha256": "91829951d8f14fadd1a89e9c29aee7d0cf6c41d79f5f092b513a81637b0335f1"
+  },
+  "pc_zip": {
+   "versao": "3.0.1",
+   "bytes": 92501650,
+   "sha256": "b1961f6d8f6031791b176ab6491d06f5aea7c3c0e92788994d127b9be6de730b"
+  },
+  "altaris": {
+   "versao": "0.8.0",
+   "data": "2026-12-28",
+   "bytes": 1177698,
+   "sha256": "ef186e7c999d14defdee45cf26b1430c57341de738cc9165e51b4fb5c2b53de5"
+  },
+  "controller": {
+   "versao": "1.9.0",
+   "data": "2026-12-28",
+   "bytes": 1193158,
+   "sha256": "0a8fc1fde50a2dab01cbd3e565bb7eab29426e3d6e16f239a58f2f40d14c7bc2"
+  }
+ },
+ "versoes": [
+  {
+   "versao": "3.0.1",
+   "data": "2026-12-28",
+   "melhorias": ["Modo seguro: se o programa travar, a próxima abertura entra protegida", "O registro guarda o ponto exato do travamento"],
+   "correcoes": ["Travamento ao abrir em alguns computadores"],
+   "conhecidos": ["Se ainda travar ao abrir, abra de novo: o programa entra em modo seguro", "O instalador ainda não tem assinatura digital, e o Windows pode avisar ou bloquear", "DMX, Art-Net, sACN, NDI e MIDI ainda estão em validação com equipamentos físicos", "Junção de projetores ainda está em validação com dois projetores reais"]
+  },
+  {
+   "versao": "3.0.0",
+   "data": "2026-12-28",
+   "novos": ["Abertura que procura, baixa e instala a versão nova", "Músicas com partes: refrão, pré-refrão e ponte", "Macros e luz acompanham a parte da música", "11 estilos novos de letra", "Um destaque diferente para cada palavra marcada"],
+   "melhorias": ["Condição “Se” com até três perguntas nas macros", "Falas do cantor saem da letra sozinhas", "Vídeos entram no telão mais rápido", "Controller 1.9.0 e Altaris 0.8.0 com a mesma abertura"],
+   "correcoes": ["Lista de aparelhos da luz piscando"]
+  },
+  {
+   "versao": "2.9.0",
+   "data": "2026-12-26",
+   "novos": ["NDI: receber câmeras e mandar a transmissão, o telão ou só a letra", "MIDI: comandar macros, câmeras, luzes e volumes", "40 blocos e 7 macros prontas", "Controller 1.8.0 responde às perguntas das macros"],
+   "melhorias": ["Telão desenhado pela placa de vídeo, na resolução da TV", "Câmera do celular mais lisa no telão", "Prévias dos fundos mais lisas no PC e no celular"]
+  },
+  {
+   "versao": "2.8.0",
+   "data": "2026-12-26",
+   "novos": ["Aba Macros: sequências para o programa inteiro", "Contagem regressiva no telão em 8 estilos", "7 macros prontas, entre elas a Virada de ano", "10 fundos em que você escreve a palavra", "Controller 1.7.0 com os botões das macros"],
+   "melhorias": ["Mixer com dois fundos mais leve"]
+  },
+  {
+   "versao": "2.7.0",
+   "data": "2026-12-26",
+   "novos": ["Mixer do telão: dois fundos animados e a câmera juntos", "16 fundos novos", "Passagem gradual entre músicas, temas, Bíblia, fotos e vídeos", "Prévia da mídia antes de apresentar"],
+   "melhorias": ["Fonte da letra e da Bíblia escolhida na hora", "Controller 1.6.0 com prévia da mídia"],
+   "correcoes": ["Palavras de destaque da letra personalizada", "Telão aparecendo por trás do palco 3D"]
+  },
+  {
+   "versao": "2.6.0",
+   "data": "2026-12-26",
+   "novos": ["19 estilos de letra animada e 29 fontes", "18 formas de movimento e 20 tipos de partículas nos fundos"],
+   "melhorias": ["Linhas por tela no lugar de estrofes por tela, com o botão Lembrar"]
+  },
+  {
+   "versao": "2.5.0",
+   "data": "2026-12-26",
+   "novos": ["Letra animada com 18 estilos que mudam a cada estrofe", "10 fundos animados"],
+   "melhorias": ["Janela Letra personalizada refeita, com prévia ao vivo", "Trocar de fundo ficou mais leve"]
+  },
+  {
+   "versao": "2.4.0",
+   "data": "2026-12-22",
+   "novos": ["Recuperar trabalho: tudo gravado na hora, com cópias de segurança", "Recados, avisos e contagem só na tela de retorno", "Piso de LED na Iluminação", "12 fundos animados"],
+   "melhorias": ["Desfazer e refazer no programa todo", "Programa abre mais rápido", "Escolha de onde a letra sai na tela", "Controller 1.5.0 volta ao início quando desconecta"]
+  },
+  {
+   "versao": "2.3.0",
+   "data": "2026-12-22",
+   "novos": ["Projeção mapeada: o que cada tela mostra e onde vai a letra", "Cantos arredondados em cada tela"],
+   "melhorias": ["Palco 3D mostra os recortes e a metragem do telão", "Copiar, colar e desfazer na Iluminação"],
+   "correcoes": ["Tranco ao passar o mouse nas listas"]
+  },
+  {
+   "versao": "2.2.0",
+   "data": "2026-12-22",
+   "novos": ["Sessões: vários PCs trabalhando juntos", "Aba Controles: onde cada PC e celular pode mexer", "Controller 1.4.0 com efeitos de luz e visual novo"],
+   "correcoes": ["Imagem parada na gravação e na live em PC fraco"]
+  },
+  {
+   "versao": "2.1.0",
+   "data": "2026-12-22",
+   "novos": ["42 efeitos de luz e mistura de dois ao mesmo tempo", "Piloto automático da iluminação", "Estrobo que pisca também no telão"],
+   "melhorias": ["Luz acompanha melhor a cor do telão", "Telão ao vivo no palco 3D"],
+   "correcoes": ["Trancos na iluminação"]
+  },
+  {
+   "versao": "2.0.0",
+   "data": "2026-12-22",
+   "novos": ["Interface nova em todo o programa", "Monitor com avisos e relatório da sessão", "Verificação antes de entrar no ar", "Modo prévia e programa", "Busca de comandos com Ctrl+K", "Atalhos configuráveis e perfis"],
+   "melhorias": ["Gravação e transmissão começam mais rápido"],
+   "correcoes": ["Tela travando ao parar de gravar"]
+  },
+  {
+   "versao": "1.22.0",
+   "data": "2026-12-21",
+   "novos": ["Modo leve automático para PC fraco"],
+   "melhorias": ["Telão monta cada quadro mais rápido", "Prévias mais leves", "Vídeos abertos pela placa de vídeo"],
+   "correcoes": ["Configurações travando"]
+  },
+  {
+   "versao": "1.21.0",
+   "data": "2026-12-21",
+   "novos": ["Uma tela só para ajustar a projeção: cantos, curvas e junção de 2 ou 3 projetores"],
+   "melhorias": ["Fundos em movimento nas prévias e no celular", "Barra das janelas escura"],
+   "correcoes": ["Telão travando ao abrir janelas"]
+  },
+  {
+   "versao": "1.20.0",
+   "data": "2026-12-21",
+   "novos": ["5 fundos animados", "Suavidade, escurecer e reagir ao som nos fundos"],
+   "melhorias": ["Visual mais profissional", "Fogo, Fumaça, Nuvens e Água mais suaves"],
+   "correcoes": ["Letras da internet", "Telão no mapa da iluminação", "Linhas brancas ao abrir e trocar o tema"]
+  },
+  {
+   "versao": "1.19.0",
+   "data": "2026-12-21",
+   "melhorias": ["Fundos animados pela placa de vídeo, no tamanho real do telão", "Prévias mais leves"]
+  },
+  {
+   "versao": "1.18.0",
+   "data": "2026-12-20",
+   "novos": ["14 fundos animados", "Letra customizada: um fundo por estrofe", "Projeção mapeada com grade para superfícies curvas"],
+   "melhorias": ["TAP pisca a luz no ritmo", "Ajustes do telão na aba Projeção"]
+  },
+  {
+   "versao": "1.17.0",
+   "data": "2026-12-20",
+   "novos": ["Fundos animados que mudam ao vivo no telão"]
+  },
+  {
+   "versao": "1.16.0",
+   "data": "2026-12-20",
+   "novos": ["Junção de dois projetores com a emenda suavizada", "Projeção mapeada pelos 4 cantos", "Telão dividido em painéis de LED"]
+  },
+  {
+   "versao": "1.15.0",
+   "data": "2026-12-20",
+   "novos": ["Letra na transmissão como legenda", "Tela de retorno para o palco, em outra tela ou no navegador"],
+   "melhorias": ["Imagem quadriculada no ajuste do telão"]
+  },
+  {
+   "versao": "1.14.1",
+   "data": "2026-12-20",
+   "melhorias": ["Prévia do vídeo mais fluida no Controller 1.3.0"]
+  },
+  {
+   "versao": "1.14.0",
+   "data": "2026-12-20",
+   "novos": ["Galeria de temas, com criação dos seus", "Biblioteca de vídeos em loop"],
+   "melhorias": ["Quebra de páginas: estrofes e versículos por tela"]
+  },
+  {
+   "versao": "1.13.0",
+   "data": "2026-12-20",
+   "novos": ["Lyric videos: a letra animada no tempo da música"]
+  },
+  {
+   "versao": "1.12.0",
+   "data": "2026-12-20",
+   "novos": ["Controller 1.1.0: envio de fotos e vídeos do celular para a Mídia"]
+  },
+  {
+   "versao": "1.11.1",
+   "data": "2026-12-20",
+   "correcoes": ["Prévias com um X vermelho na Mídia"]
+  },
+  {
+   "versao": "1.11.0",
+   "data": "2026-12-20",
+   "novos": ["Altaris Controller: músicas, Bíblia, mídia e luz pelo celular"]
+  },
+  {
+   "versao": "1.10.1",
+   "data": "2026-12-20",
+   "melhorias": ["Vídeos da Mídia tocam no computador mesmo com o telão fechado"]
+  },
+  {
+   "versao": "1.10.0",
+   "data": "2026-12-20",
+   "novos": ["Aba Iluminação DMX com mapa 3D do palco", "Cenas e sequências ilimitadas", "Enttec Pro, Open DMX, Art-Net e sACN"],
+   "melhorias": ["A luz pode acompanhar a cor do telão"]
+  },
+  {
+   "versao": "1.9.1",
+   "data": "2026-12-20",
+   "novos": ["Player de mídia no meio da tela"]
+  },
+  {
+   "versao": "1.9.0",
+   "data": "2026-12-20",
+   "novos": ["Aba Mídia: fotos e vídeos com repetição e som", "Imagem de espera com vídeo"],
+   "melhorias": ["Prévia fixa ao editar letreiro, texto rolante, logo e temas"],
+   "correcoes": ["Lista de telas piscando", "Música apagada que continuava na tela"]
+  },
+  {
+   "versao": "1.8.0",
+   "data": "2026-12-20",
+   "novos": ["Bíblia em blocos coloridos", "Busca de letras na internet", "Temas com foto ou vídeo", "Transições"]
+  },
+  {
+   "versao": "1.7.0",
+   "data": "2026-12-19",
+   "novos": ["Aba Projeção: Bíblia, letras, lista do culto e telão ao vivo", "Legenda na transmissão"],
+   "melhorias": ["Aviso claro quando o Windows bloqueia a atualização"]
+  },
+  {
+   "versao": "1.6.0",
+   "data": "2026-12-19",
+   "novos": ["Ajuste da área do telão com grade ao vivo", "Celulares acham o PC na rede e pedem para entrar"]
+  },
+  {
+   "versao": "1.5.0",
+   "data": "2026-12-14",
+   "novos": ["Câmera na janelinha e lado a lado", "Rodapé com frases e relógio", "Busca de câmeras Wi-Fi na rede"],
+   "melhorias": ["Imagem some quando o celular desconecta"]
+  },
+  {
+   "versao": "1.4.0",
+   "data": "2026-12-14",
+   "novos": ["Troca automática de câmeras", "Contagem e relógio na imagem de espera", "Bateria e temperatura dos celulares"],
+   "melhorias": ["Arrastar o letreiro para o vídeo", "Exportar e importar configurações"],
+   "correcoes": ["Configurações travando"]
+  },
+  {
+   "versao": "1.3.0",
+   "data": "2026-12-14",
+   "novos": ["Câmeras USB e IP (RTSP)", "Controle PTZ por ONVIF e VISCA", "Letreiro com 8 modelos", "Texto rolante", "Transmissão em vários destinos"],
+   "melhorias": ["Tema claro e escuro"]
+  },
+  {
+   "versao": "1.2.1",
+   "data": "2026-12-14",
+   "novos": ["Mixer de áudio", "Botões Transmitir e Gravar no topo", "Atualização automática do PC e dos celulares"],
+   "melhorias": ["Renomear câmeras"]
+  }
+ ]
+}

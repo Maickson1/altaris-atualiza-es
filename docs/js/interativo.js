@@ -151,13 +151,13 @@ $$('[role=tablist]').forEach(function(l){var ts=$$('[role=tab]',l);function vai(
   new IntersectionObserver(function(l){vis=l[l.length-1].isIntersecting;if(!vis&&!v.muted){v.muted=true;pinta()}toca()},{threshold:.15}).observe(v);
   document.addEventListener('visibilitychange',toca);
   function pinta(){liga(som,!v.muted);som.textContent=v.muted?'Ouvir a música':'Tirar o som'}
-  som.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){parado=false;est();if(!v.getAttribute('src')){vis=true}v.currentTime=0}pinta();toca()});
+  som.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){dispatchEvent(new Event('altaris-som'));parado=false;est();if(!v.getAttribute('src')){vis=true}v.currentTime=0}pinta();toca()});
   bp.addEventListener('click',function(){parado=!parado;est();toca()});
 })();
 
 /* ---------------------------------------------------------------- Controller comanda o palco */
 (function(){
-  var s=$('#controle'),p=palco('#cena-comando','culto'),src=tela2d(1024,576),x=src.getContext('2d',{alpha:false}),fc=tela2d(1024,576),f=null; try{f=F&&F.Fundo(fc)}catch(e){}
+  var s=$('#controller'),p=palco('#cena-comando','culto'),src=tela2d(1024,576),x=src.getContext('2d',{alpha:false}),fc=tela2d(1024,576),f=null; try{f=F&&F.Fundo(fc)}catch(e){}
   var ap=$('.ap-tela canvas',s),ax=ap.getContext('2d'),sel=$('.ap-tela b',s),diz=$('.com-diz',s),fotos={};
   $$('[data-cam]',s).forEach(function(b){fotos[b.dataset.cam]=$('img',b)}); var logo=imagem('img/simbolo.webp');
   var fundo={tipo:'aurora',cor1:'#2f6bff',cor2:'#8a3cff',part:.5,palavra:'SANTO'},fa=null,fk=1, e={modo:'cam',cam:'violao',letra:'',alto:false,conta:0,letreiro:false,logo:false,preta:false,cor:null,mov:'holofotes',luz:'',geral:1,black:false}, geral=1, cor=null, camAnt=null, ck=1;
