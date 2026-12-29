@@ -30,7 +30,7 @@ if(!calmo&&matchMedia('(hover:hover)').matches){
 
 /* a cor do brilho muda com a parte da pagina */
 var parte='inicio';
-var vivo=window.Altaris||{}, CORES={cameras:'#c9762f',telao:'#1fa88f',letras:'#1e7bff',luzes:'#4b5bff',musica:'#8a3cff',controle:'#2f6bff'};
+var vivo=window.Altaris||{}, CORES={cameras:'#c9762f',telao:'#1fa88f',letras:'#1e7bff',luzes:'#4b5bff',musica:'#8a3cff',controle:'#2f6bff',funcoes:'#2f72b2',comunidade:'#d9822b'};
 function pinta(){raiz.style.setProperty('--luz',parte==='inicio'&&vivo.capaCor||CORES[parte]||'#1e7bff')}
 vivo.pinta=pinta;
 if(tem){
@@ -56,13 +56,6 @@ function quadro(){
 function rola(){if(!pede)pede=requestAnimationFrame(quadro)}
 addEventListener('scroll',rola,{passive:true}); addEventListener('resize',rola); addEventListener('load',rola); quadro();
 passos.forEach(function(x,k){x.firstElementChild.addEventListener('click',function(){if(!larga.matches)return;var t=prog.getBoundingClientRect(),d=t.height-innerHeight;scrollTo({top:scrollY+t.top+d*(k+.5)/passos.length,behavior:calmo?'auto':'smooth'})})});
-
-/* todas as funcoes */
-var dl=$('#tudo');
-$('[data-abre]').addEventListener('click',function(){dl.showModal();document.body.style.overflow='hidden'});
-dl.addEventListener('close',function(){document.body.style.overflow=''});
-$('[data-fecha]').addEventListener('click',function(){dl.close()});
-dl.addEventListener('click',function(e){if(e.target===dl)dl.close()});
 
 /* no celular, o botao principal leva aos apps */
 if(/Android|iPhone|iPad/i.test(navigator.userAgent)){var pr=$('[data-principal]');pr.removeAttribute('data-pc');pr.href='#baixar';pr.textContent='Baixar o app'}
