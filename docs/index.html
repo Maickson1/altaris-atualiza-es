@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALTARIS: câmeras, letras, telão e luzes</title>
+<meta name="claude:search" content="Site do programa ALTARIS para Windows e dos apps Android: transmissão ao vivo com celulares, letras animadas, Bíblia, telão, iluminação DMX, macros e downloads da versão Beta.">
+<meta name="description" content="ALTARIS é um programa para Windows que junta a transmissão ao vivo, as letras e a Bíblia no telão e a iluminação do palco. Os celulares viram câmeras pelo Wi-Fi. Baixe a versão Beta.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080b">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="ALTARIS: câmeras, letras, telão e luzes no mesmo programa">
+<meta property="og:description" content="Programa para Windows e apps Android para cultos e eventos. Versão Beta aberta para baixar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="img/simbolo.webp" alt="" width="52" height="29"><span>ALTARIS</span></a>
+  <nav id="menu" aria-label="Seções do site">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#transmissao">Transmissão</a>
+    <a href="#projecao">Projeção</a>
+    <a href="#luzes">Luzes</a>
+    <a href="#macros">Macros</a>
+    <a href="#celulares">Celulares</a>
+    <a href="#funcoes">Todas as funções</a>
+  </nav>
+  <a class="bt bt-p" href="#baixar">Baixar</a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="conteudo">
+
+<section class="capa" id="inicio">
+  <div class="palco" aria-hidden="true">
+    <div class="telao"><img id="telao-foto" src="img/palco/aurora.webp" alt=""><video id="telao-video" muted loop playsinline preload="none"></video></div>
+    <picture><source media="(max-width:760px)" srcset="img/palco/cena-m.webp"><img class="cena" src="img/palco/cena.webp" alt="" width="2400" height="1280"></picture>
+    <i class="luz l0"></i><i class="luz l1"></i><i class="luz l2"></i>
+  </div>
+  <div class="capa-texto larg">
+    <div>
+      <h1>Câmeras, letras, telão e luzes no mesmo programa.</h1>
+      <p class="guia">O ALTARIS roda no computador com Windows. Os celulares da equipe viram câmeras pelo <span class="nb">Wi-Fi</span>, a letra entra animada no telão e a luz do palco acompanha.</p>
+      <p class="acoes"><a class="bt bt-g" data-pc href="https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.0.1.exe">Baixar para Windows</a><a class="bt bt-s" href="#baixar">Apps para Android</a></p>
+      <p class="miudo">Versão Beta <span data-pc-versao>3.0.1</span>. iPhone e Mac chegam no futuro.</p>
+    </div>
+    <div class="trocar" role="group" aria-label="Trocar o que aparece no telão">
+      <p>Troque o telão. A luz do palco muda junto, como no programa.</p>
+      <div class="clipes">
+        <button type="button" data-clipe="aurora" data-cor="#43dfb4" aria-pressed="true"><img src="img/palco/aurora-p.webp" alt="Aurora com a palavra Glória" width="320" height="180"></button>
+        <button type="button" data-clipe="palco" data-cor="#b094ff" aria-pressed="false"><img src="img/palco/palco-p.webp" alt="Refletores com a palavra Cante" width="320" height="180"></button>
+        <button type="button" data-clipe="fogo" data-cor="#ff934a" aria-pressed="false"><img src="img/palco/fogo-p.webp" alt="Chamas com a palavra Fogo" width="320" height="180"></button>
+        <button type="button" data-clipe="mar" data-cor="#57ccf2" aria-pressed="false"><img src="img/palco/mar-p.webp" alt="Fundo do mar com a palavra Mar" width="320" height="180"></button>
+        <button type="button" data-clipe="trigo" data-cor="#f0c069" aria-pressed="false"><img src="img/palco/trigo-p.webp" alt="Trigal com a palavra Pastor" width="320" height="180"></button>
+        <button type="button" data-clipe="neon" data-cor="#ff7fa8" aria-pressed="false"><img src="img/palco/neon-p.webp" alt="Letreiro de neon Bem-vindos" width="320" height="180"></button>
+      </div>
+      <button class="parar" type="button" data-parar aria-pressed="false">Pausar o movimento</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloco larg" id="como-funciona">
+  <h2>Os celulares filmam, o computador comanda</h2>
+  <p class="guia">Tudo conversa pelo <span class="nb">Wi-Fi</span> do próprio lugar. A internet só é necessária para mandar a transmissão ao YouTube.</p>
+  <div class="ligacao">
+    <ul class="entradas">
+      <li><b>Até 8 câmeras</b>Celulares com o app Altaris, câmeras USB, câmeras de rede (IP e PTZ) e NDI</li>
+      <li><b>Som</b>A mesa de som ou o microfone ligado no computador</li>
+      <li><b>Controle na mão</b>Outro celular com o Altaris Controller, um teclado MIDI ou outros computadores</li>
+    </ul>
+    <svg class="fios" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C60 50 40 150 100 150"/><path d="M0 150H100"/><path d="M0 250C60 250 40 150 100 150"/></svg>
+    <figure class="central"><img src="img/telas/transmissao-m.webp" alt="Tela principal do ALTARIS com as câmeras" width="960" height="540"><figcaption><b>Computador com o ALTARIS</b>Corta as câmeras, monta a letra, calcula a luz</figcaption></figure>
+    <svg class="fios" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C60 150 40 30 100 30"/><path d="M0 150C60 150 40 90 100 90"/><path d="M0 150H100"/><path d="M0 150C60 150 40 210 100 210"/><path d="M0 150C60 150 40 270 100 270"/></svg>
+    <ul class="saidas">
+      <li><b>YouTube</b>e outros destinos ao vivo</li>
+      <li><b>Telão</b>projetor ou painel de LED</li>
+      <li><b>Luzes DMX</b>refletores, movings, piso</li>
+      <li><b>Tela de retorno</b>para quem está no palco</li>
+      <li><b>Gravação</b>em MP4 no computador</li>
+    </ul>
+  </div>
+  <ol class="passos">
+    <li><h3>Instale o ALTARIS no computador</h3><p>Ao abrir, ele mostra um código de 6 números e um QR.</p></li>
+    <li><h3>Instale o app nos celulares</h3><p>Todos ficam no mesmo <span class="nb">Wi-Fi</span> do computador. Uma rede de 5 GHz deixa a imagem mais firme.</p></li>
+    <li><h3>Digite o código ou leia o QR</h3><p>A câmera aparece na mesa na hora. O celular também encontra o computador sozinho na rede.</p></li>
+    <li><h3>Comece</h3><p>Clique na câmera que vai ao ar, na estrofe que vai ao telão e na cena de luz.</p></li>
+  </ol>
+</section>
+
+<section class="bloco larg" id="um-culto">
+  <h2>Um culto inteiro, do começo ao fim</h2>
+  <p class="guia">Um exemplo de como as partes trabalham juntas. Uma pessoa pode cuidar de tudo, ou a equipe divide as tarefas.</p>
+  <div class="roteiro">
+    <article><img src="img/palco/neon.webp" alt="Telão com o letreiro Bem-vindos" loading="lazy" width="1280" height="720"><h3>Antes de começar</h3><dl><dt>Telão</dt><dd>Contagem regressiva e boas-vindas</dd><dt>Transmissão</dt><dd>Imagem de espera com o tempo que falta</dd><dt>Luzes</dt><dd>Cena baixa, trocando de cor devagar</dd></dl></article>
+    <article><img src="img/palco/palco.webp" alt="Telão com a letra da música" loading="lazy" width="1280" height="720"><h3>Louvor</h3><dl><dt>Telão</dt><dd>Letra animada, estrofe por estrofe</dd><dt>Transmissão</dt><dd>Cortes entre as câmeras, com a letra na legenda</dd><dt>Luzes</dt><dd>Seguem a cor do telão e crescem no refrão</dd></dl></article>
+    <article><img src="img/telas/salmo.webp" alt="Telão com o Salmo 23" loading="lazy" width="744" height="418"><h3>Leitura</h3><dl><dt>Telão</dt><dd>O versículo, com a palavra principal em destaque</dd><dt>Transmissão</dt><dd>O texto entra também para quem está em casa</dd><dt>Luzes</dt><dd>Cena de leitura, parada</dd></dl></article>
+    <article><img src="img/cam/8.webp" alt="Câmera do púlpito" loading="lazy" width="1280" height="720"><h3>Mensagem</h3><dl><dt>Telão</dt><dd>Versículos, fotos e vídeos enviados pelo celular</dd><dt>Transmissão</dt><dd>Nome de quem fala no letreiro; o celular segue o rosto</dd><dt>Luzes</dt><dd>Luz clara no púlpito</dd></dl></article>
+  </div>
+</section>
+
+<section class="bloco larg" id="transmissao">
+  <h2>Transmissão: escolha a câmera e ela entra no ar</h2>
+  <p class="guia">Experimente a mesa abaixo. No programa é igual: um clique, ou a tecla do número, troca a câmera.</p>
+  <div class="mesa" id="mesa">
+    <div class="programa">
+      <div class="quadro"><img id="ar-a" src="img/cam/2.webp" alt="Câmera no ar" width="1280" height="720"><img id="ar-b" src="img/cam/2.webp" alt="" width="1280" height="720" style="opacity:0">
+        <img id="ar-janela" class="janela" src="img/cam/1.webp" alt="" width="1280" height="720" hidden>
+        <p class="letreiro" id="letreiro"><b>Ana Ribeiro</b><span>Ministério de louvor</span></p>
+        <p class="no-ar">No ar: <span id="nome-ar" aria-live="polite">Vocal</span></p></div>
+      <div class="chaves"><button type="button" data-liga="letreiro" aria-pressed="true">Letreiro</button><button type="button" data-liga="janela" aria-pressed="false">Janela</button><button type="button" data-liga="preta" aria-pressed="false">Tela preta</button></div>
+    </div>
+    <div class="fontes" role="group" aria-label="Câmeras">
+      <button type="button" data-cam="1"><img src="img/cam/1.webp" alt="" loading="lazy" width="1280" height="720"><span>1 Geral</span></button>
+      <button type="button" data-cam="2" aria-pressed="true"><img src="img/cam/2.webp" alt="" loading="lazy" width="1280" height="720"><span>2 Vocal</span></button>
+      <button type="button" data-cam="3"><img src="img/cam/3.webp" alt="" loading="lazy" width="1280" height="720"><span>3 Violão</span></button>
+      <button type="button" data-cam="4"><img src="img/cam/4.webp" alt="" loading="lazy" width="1280" height="720"><span>4 Bateria</span></button>
+      <button type="button" data-cam="5"><img src="img/cam/5.webp" alt="" loading="lazy" width="1280" height="720"><span>5 Plateia</span></button>
+      <button type="button" data-cam="6"><img src="img/cam/6.webp" alt="" loading="lazy" width="1280" height="720"><span>6 Teclado</span></button>
+    </div>
+  </div>
+  <div class="duas">
+    <figure class="tela" style="--pos:20% 30%"><img src="img/telas/transmissao.webp" srcset="img/telas/transmissao-m.webp 960w, img/telas/transmissao.webp 1920w" sizes="(max-width:900px) 100vw, 860px" alt="Aba Transmissão do ALTARIS, com programa, câmeras, áudio, composição, PTZ e letreiros" loading="lazy" width="1920" height="1080"><figcaption>A aba Transmissão no ALTARIS 3.0.1</figcaption></figure>
+    <dl class="itens">
+      <dt>Letreiros e rodapé</dt><dd>8 modelos de nome na tela, texto rolante e logo.</dd>
+      <dt>Duas câmeras juntas</dt><dd>Janela no canto ou lado a lado.</dd>
+      <dt>Ao vivo e gravado</dt><dd>YouTube, destinos extras e gravação em MP4 ao mesmo tempo.</dd>
+      <dt>Troca automática</dt><dd>O programa reveza as câmeras enquanto você cuida de outra coisa.</dd>
+      <dt>Câmeras PTZ</dt><dd>Move, aproxima e guarda posições por ONVIF, VISCA ou NDI.</dd>
+      <dt>Aviso no celular</dt><dd>Quem filma vê quando está ao vivo e quando é a próxima.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="bloco" id="projecao">
+  <div class="larg">
+    <h2>Projeção: a letra faz parte do espetáculo</h2>
+    <p class="guia">São 41 estilos de letra animada e 71 fontes. O programa escolhe um estilo por estrofe, destaca a palavra principal e tira a cor do fundo. Quem prefere letra simples também tem.</p>
+  </div>
+  <div class="mural letras larg" id="mural-letras">
+    <figure><img src="img/letras/brasa.webp" alt="Em brasa" loading="lazy" width="640" height="360"><figcaption>Em brasa</figcaption></figure>
+    <figure><img src="img/letras/neon.webp" alt="Neon" loading="lazy" width="640" height="360"><figcaption>Neon</figcaption></figure>
+    <figure><img src="img/letras/catedral.webp" alt="Catedral dourada" loading="lazy" width="640" height="360"><figcaption>Catedral dourada</figcaption></figure>
+    <figure><img src="img/letras/vitral.webp" alt="Vitral" loading="lazy" width="640" height="360"><figcaption>Vitral</figcaption></figure>
+    <figure><img src="img/letras/cromado.webp" alt="Cromado" loading="lazy" width="640" height="360"><figcaption>Cromado</figcaption></figure>
+    <figure><img src="img/letras/florida.webp" alt="Primavera" loading="lazy" width="640" height="360"><figcaption>Primavera</figcaption></figure>
+    <figure><img src="img/letras/grafite.webp" alt="Grafite" loading="lazy" width="640" height="360"><figcaption>Grafite</figcaption></figure>
+    <figure><img src="img/letras/aquarela.webp" alt="Aquarela" loading="lazy" width="640" height="360"><figcaption>Aquarela</figcaption></figure>
+    <figure><img src="img/letras/anos70.webp" alt="Anos 70" loading="lazy" width="640" height="360"><figcaption>Anos 70</figcaption></figure>
+    <figure><img src="img/letras/gelo.webp" alt="Gelo" loading="lazy" width="640" height="360"><figcaption>Gelo</figcaption></figure>
+    <figure><img src="img/letras/recortes.webp" alt="Recortes de papel" loading="lazy" width="640" height="360"><figcaption>Recortes de papel</figcaption></figure>
+    <figure><img src="img/letras/gloria.webp" alt="Glória" loading="lazy" width="640" height="360"><figcaption>Glória</figcaption></figure>
+    <figure><img src="img/letras/repetida.webp" alt="Repetida" loading="lazy" width="640" height="360"><figcaption>Repetida</figcaption></figure>
+    <figure><img src="img/letras/foco.webp" alt="Foco suave" loading="lazy" width="640" height="360"><figcaption>Foco suave</figcaption></figure>
+    <figure><img src="img/letras/raios.webp" alt="Raios de luz" loading="lazy" width="640" height="360"><figcaption>Raios de luz</figcaption></figure>
+    <figure><img src="img/letras/furtacor.webp" alt="Furta-cor" loading="lazy" width="640" height="360"><figcaption>Furta-cor</figcaption></figure>
+    <figure><img src="img/letras/virada.webp" alt="Vira-vira" loading="lazy" width="640" height="360"><figcaption>Vira-vira</figcaption></figure>
+    <figure><img src="img/letras/duastintas.webp" alt="Duas tintas" loading="lazy" width="640" height="360"><figcaption>Duas tintas</figcaption></figure>
+    <figure><img src="img/letras/pedra.webp" alt="Talhada na pedra" loading="lazy" width="640" height="360"><figcaption>Talhada na pedra</figcaption></figure>
+    <figure><img src="img/letras/linhas.webp" alt="Linhas de luz" loading="lazy" width="640" height="360"><figcaption>Linhas de luz</figcaption></figure>
+    <figure><img src="img/letras/elastica.webp" alt="Elástica" loading="lazy" width="640" height="360"><figcaption>Elástica</figcaption></figure>
+    <figure><img src="img/letras/manuscrita.webp" alt="Pincel solto" loading="lazy" width="640" height="360"><figcaption>Pincel solto</figcaption></figure>
+    <figure><img src="img/letras/balao.webp" alt="Balões" loading="lazy" width="640" height="360"><figcaption>Balões</figcaption></figure>
+    <figure><img src="img/letras/pena.webp" alt="Pena de ouro" loading="lazy" width="640" height="360"><figcaption>Pena de ouro</figcaption></figure>
+    <figure><img src="img/letras/estrelas.webp" alt="Poeira de estrelas" loading="lazy" width="640" height="360"><figcaption>Poeira de estrelas</figcaption></figure>
+    <figure><img src="img/letras/onda.webp" alt="Onda" loading="lazy" width="640" height="360"><figcaption>Onda</figcaption></figure>
+    <figure><img src="img/letras/holograma.webp" alt="Holograma" loading="lazy" width="640" height="360"><figcaption>Holograma</figcaption></figure>
+    <figure><img src="img/letras/costura.webp" alt="Costura" loading="lazy" width="640" height="360"><figcaption>Costura</figcaption></figure>
+    <figure><img src="img/letras/saltitante.webp" alt="Saltitante" loading="lazy" width="640" height="360"><figcaption>Saltitante</figcaption></figure>
+    <figure><img src="img/letras/pincelada.webp" alt="Pincelada" loading="lazy" width="640" height="360"><figcaption>Pincelada</figcaption></figure>
+    <figure><img src="img/letras/carimbo.webp" alt="Carimbo" loading="lazy" width="640" height="360"><figcaption>Carimbo</figcaption></figure>
+    <figure><img src="img/letras/liquido.webp" alt="Letra que enche" loading="lazy" width="640" height="360"><figcaption>Letra que enche</figcaption></figure>
+    <figure><img src="img/letras/caneta.webp" alt="Risco à mão" loading="lazy" width="640" height="360"><figcaption>Risco à mão</figcaption></figure>
+    <figure><img src="img/letras/assinatura.webp" alt="Assinatura" loading="lazy" width="640" height="360"><figcaption>Assinatura</figcaption></figure>
+    <figure><img src="img/letras/eco.webp" alt="Eco" loading="lazy" width="640" height="360"><figcaption>Eco</figcaption></figure>
+    <figure><img src="img/letras/marcador.webp" alt="Marca-texto" loading="lazy" width="640" height="360"><figcaption>Marca-texto</figcaption></figure>
+    <figure><img src="img/letras/impacto.webp" alt="Impacto" loading="lazy" width="640" height="360"><figcaption>Impacto</figcaption></figure>
+    <figure><img src="img/letras/giz.webp" alt="Giz" loading="lazy" width="640" height="360"><figcaption>Giz</figcaption></figure>
+    <figure><img src="img/letras/bloco.webp" alt="Bloco 3D" loading="lazy" width="640" height="360"><figcaption>Bloco 3D</figcaption></figure>
+    <figure><img src="img/letras/sussurro.webp" alt="Sussurro" loading="lazy" width="640" height="360"><figcaption>Sussurro</figcaption></figure>
+    <figure><img src="img/letras/cinema.webp" alt="Cinema" loading="lazy" width="640" height="360"><figcaption>Cinema</figcaption></figure>
+  </div>
+  <p class="larg mais"><button class="bt bt-s" type="button" data-mostra="mural-letras">Ver os 41 estilos</button></p>
+
+  <div class="larg abas" id="abas-projecao">
+    <div class="abas-lista" role="tablist" aria-label="Telas da projeção">
+      <button role="tab" type="button" id="t1" aria-controls="p1" aria-selected="true">Músicas</button>
+      <button role="tab" type="button" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Bíblia</button>
+      <button role="tab" type="button" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Letra personalizada</button>
+      <button role="tab" type="button" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Mixer</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><p>Digite a letra, importe o arquivo ou busque na internet. Cada música é dividida em verso, pré-refrão, refrão e ponte, e um clique manda a estrofe para o telão. A próxima já fica à vista.</p><figure class="tela" style="--pos:60% 20%"><img src="img/telas/projecao.webp" srcset="img/telas/projecao-m.webp 960w, img/telas/projecao.webp 1920w" sizes="(max-width:1240px) 100vw, 1180px" alt="Aba Projeção com a lista de músicas, as estrofes e a prévia do telão" loading="lazy" width="1920" height="1080"></figure></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>Escolha livro, capítulo e versículo em três cliques, ou escreva “jo 3 16”. Vêm a Almeida 1911 e a Bíblia Livre, e dá para importar a versão que a igreja usa.</p><figure class="tela" style="--pos:75% 20%"><img src="img/telas/biblia.webp" srcset="img/telas/biblia-m.webp 960w, img/telas/biblia.webp 1920w" sizes="(max-width:1240px) 100vw, 1180px" alt="Aba Bíblia com os livros, capítulos e o Salmo 23 no telão" loading="lazy" width="1920" height="1080"></figure></div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>Escolha o estilo, o fundo, a cor e as palavras que se destacam em cada estrofe. O mesmo desenho pode virar um vídeo MP4 com a letra.</p><figure class="tela" style="--pos:40% 0"><img src="img/telas/letra-personalizada.webp" srcset="img/telas/letra-personalizada-m.webp 960w, img/telas/letra-personalizada.webp 1178w" sizes="(max-width:1240px) 100vw, 1178px" alt="Janela Letra personalizada, com um estilo para cada estrofe" loading="lazy" width="1178" height="700"></figure></div>
+    <div role="tabpanel" id="p4" aria-labelledby="t4" hidden><p>Misture dois fundos, a câmera, fotos, vídeos e a letra em camadas, cada uma com a sua força. As misturas ficam guardadas para usar de novo.</p><figure class="tela" style="--pos:0 0"><img src="img/telas/mixer.webp" srcset="img/telas/mixer-m.webp 960w, img/telas/mixer.webp 1192w" sizes="(max-width:1240px) 100vw, 1180px" alt="Mixer do telão com as camadas e os fundos" loading="lazy" width="1192" height="664"></figure></div>
+  </div>
+
+  <div class="larg">
+    <h3 class="sub">68 fundos animados, desenhados ao vivo</h3>
+    <p class="guia">Nada de vídeo repetindo. Cor, velocidade, movimento e partículas mudam na hora, e 18 deles trazem a palavra que você escrever dentro do próprio fundo.</p>
+  </div>
+  <div class="mural fundos larg" id="mural-fundos">
+    <figure><img src="img/fundos/aurora.webp" alt="Aurora" loading="lazy" width="320" height="180"><figcaption>Aurora</figcaption></figure>
+    <figure><img src="img/fundos/p-neon.webp" alt="Letreiro de neon" loading="lazy" width="320" height="180"><figcaption>Letreiro de neon</figcaption></figure>
+    <figure><img src="img/fundos/trigo.webp" alt="Trigal dourado" loading="lazy" width="320" height="180"><figcaption>Trigal dourado</figcaption></figure>
+    <figure><img src="img/fundos/marprofundo.webp" alt="Mar profundo" loading="lazy" width="320" height="180"><figcaption>Mar profundo</figcaption></figure>
+    <figure><img src="img/fundos/p-ouro.webp" alt="Ouro em relevo" loading="lazy" width="320" height="180"><figcaption>Ouro em relevo</figcaption></figure>
+    <figure><img src="img/fundos/lanternas.webp" alt="Lanternas no céu" loading="lazy" width="320" height="180"><figcaption>Lanternas no céu</figcaption></figure>
+    <figure><img src="img/fundos/nebulosa.webp" alt="Nebulosa" loading="lazy" width="320" height="180"><figcaption>Nebulosa</figcaption></figure>
+    <figure><img src="img/fundos/vitral.webp" alt="Vitral" loading="lazy" width="320" height="180"><figcaption>Vitral</figcaption></figure>
+    <figure><img src="img/fundos/montanhas.webp" alt="Montanhas" loading="lazy" width="320" height="180"><figcaption>Montanhas</figcaption></figure>
+    <figure><img src="img/fundos/p-tunel.webp" alt="Túnel de palavras" loading="lazy" width="320" height="180"><figcaption>Túnel de palavras</figcaption></figure>
+    <figure><img src="img/fundos/rosacea.webp" alt="Rosácea de catedral" loading="lazy" width="320" height="180"><figcaption>Rosácea de catedral</figcaption></figure>
+    <figure><img src="img/fundos/seda.webp" alt="Seda" loading="lazy" width="320" height="180"><figcaption>Seda</figcaption></figure>
+    <figure><img src="img/fundos/agua.webp" alt="Água" loading="lazy" width="320" height="180"><figcaption>Água</figcaption></figure>
+    <figure><img src="img/fundos/fogo.webp" alt="Fogo" loading="lazy" width="320" height="180"><figcaption>Fogo</figcaption></figure>
+    <figure><img src="img/fundos/nuvens.webp" alt="Nuvens" loading="lazy" width="320" height="180"><figcaption>Nuvens</figcaption></figure>
+    <figure><img src="img/fundos/fumaca.webp" alt="Fumaça" loading="lazy" width="320" height="180"><figcaption>Fumaça</figcaption></figure>
+    <figure><img src="img/fundos/pordosol.webp" alt="Pôr do sol" loading="lazy" width="320" height="180"><figcaption>Pôr do sol</figcaption></figure>
+    <figure><img src="img/fundos/gradiente.webp" alt="Gradiente vivo" loading="lazy" width="320" height="180"><figcaption>Gradiente vivo</figcaption></figure>
+    <figure><img src="img/fundos/cruz.webp" alt="Cruz de luz" loading="lazy" width="320" height="180"><figcaption>Cruz de luz</figcaption></figure>
+    <figure><img src="img/fundos/linhas.webp" alt="Linhas de luz" loading="lazy" width="320" height="180"><figcaption>Linhas de luz</figcaption></figure>
+    <figure><img src="img/fundos/estrelas.webp" alt="Céu estrelado" loading="lazy" width="320" height="180"><figcaption>Céu estrelado</figcaption></figure>
+    <figure><img src="img/fundos/poeira.webp" alt="Poeira dourada" loading="lazy" width="320" height="180"><figcaption>Poeira dourada</figcaption></figure>
+    <figure><img src="img/fundos/luzdoceu.webp" alt="Luz do céu" loading="lazy" width="320" height="180"><figcaption>Luz do céu</figcaption></figure>
+    <figure><img src="img/fundos/tinta.webp" alt="Tinta líquida" loading="lazy" width="320" height="180"><figcaption>Tinta líquida</figcaption></figure>
+    <figure><img src="img/fundos/ondas.webp" alt="Ondas" loading="lazy" width="320" height="180"><figcaption>Ondas</figcaption></figure>
+    <figure><img src="img/fundos/luzes.webp" alt="Luzes" loading="lazy" width="320" height="180"><figcaption>Luzes</figcaption></figure>
+    <figure><img src="img/fundos/raios.webp" alt="Raios de luz" loading="lazy" width="320" height="180"><figcaption>Raios de luz</figcaption></figure>
+    <figure><img src="img/fundos/luar.webp" alt="Luar no mar" loading="lazy" width="320" height="180"><figcaption>Luar no mar</figcaption></figure>
+    <figure><img src="img/fundos/velas.webp" alt="Velas acesas" loading="lazy" width="320" height="180"><figcaption>Velas acesas</figcaption></figure>
+    <figure><img src="img/fundos/pontos.webp" alt="Onda de pontos" loading="lazy" width="320" height="180"><figcaption>Onda de pontos</figcaption></figure>
+    <figure><img src="img/fundos/palco.webp" alt="Refletores de palco" loading="lazy" width="320" height="180"><figcaption>Refletores de palco</figcaption></figure>
+    <figure><img src="img/fundos/fitas.webp" alt="Fitas de luz" loading="lazy" width="320" height="180"><figcaption>Fitas de luz</figcaption></figure>
+    <figure><img src="img/fundos/anel.webp" alt="Anel de luz" loading="lazy" width="320" height="180"><figcaption>Anel de luz</figcaption></figure>
+    <figure><img src="img/fundos/marmore.webp" alt="Mármore e ouro" loading="lazy" width="320" height="180"><figcaption>Mármore e ouro</figcaption></figure>
+    <figure><img src="img/fundos/cortina.webp" alt="Cortina de luz" loading="lazy" width="320" height="180"><figcaption>Cortina de luz</figcaption></figure>
+    <figure><img src="img/fundos/rede.webp" alt="Constelação" loading="lazy" width="320" height="180"><figcaption>Constelação</figcaption></figure>
+    <figure><img src="img/fundos/portal.webp" alt="Porta de luz" loading="lazy" width="320" height="180"><figcaption>Porta de luz</figcaption></figure>
+    <figure><img src="img/fundos/gotas.webp" alt="Gotas no vidro" loading="lazy" width="320" height="180"><figcaption>Gotas no vidro</figcaption></figure>
+    <figure><img src="img/fundos/vidro.webp" alt="Vidro canelado" loading="lazy" width="320" height="180"><figcaption>Vidro canelado</figcaption></figure>
+    <figure><img src="img/fundos/perola.webp" alt="Líquido perolado" loading="lazy" width="320" height="180"><figcaption>Líquido perolado</figcaption></figure>
+    <figure><img src="img/fundos/lago.webp" alt="Aurora no lago" loading="lazy" width="320" height="180"><figcaption>Aurora no lago</figcaption></figure>
+    <figure><img src="img/fundos/floresta.webp" alt="Floresta ao amanhecer" loading="lazy" width="320" height="180"><figcaption>Floresta ao amanhecer</figcaption></figure>
+    <figure><img src="img/fundos/ramos.webp" alt="Ramos de ouro" loading="lazy" width="320" height="180"><figcaption>Ramos de ouro</figcaption></figure>
+    <figure><img src="img/fundos/cristais.webp" alt="Gruta de cristais" loading="lazy" width="320" height="180"><figcaption>Gruta de cristais</figcaption></figure>
+    <figure><img src="img/fundos/belem.webp" alt="Noite de Belém" loading="lazy" width="320" height="180"><figcaption>Noite de Belém</figcaption></figure>
+    <figure><img src="img/fundos/malha.webp" alt="Malha de cores" loading="lazy" width="320" height="180"><figcaption>Malha de cores</figcaption></figure>
+    <figure><img src="img/fundos/dunas.webp" alt="Papel recortado" loading="lazy" width="320" height="180"><figcaption>Papel recortado</figcaption></figure>
+    <figure><img src="img/fundos/eclipse.webp" alt="Nascente" loading="lazy" width="320" height="180"><figcaption>Nascente</figcaption></figure>
+    <figure><img src="img/fundos/granulado.webp" alt="Degradê granulado" loading="lazy" width="320" height="180"><figcaption>Degradê granulado</figcaption></figure>
+    <figure><img src="img/fundos/cromo.webp" alt="Metal líquido" loading="lazy" width="320" height="180"><figcaption>Metal líquido</figcaption></figure>
+    <figure><img src="img/fundos/topografia.webp" alt="Curvas de nível" loading="lazy" width="320" height="180"><figcaption>Curvas de nível</figcaption></figure>
+    <figure><img src="img/fundos/prisma.webp" alt="Prisma" loading="lazy" width="320" height="180"><figcaption>Prisma</figcaption></figure>
+    <figure><img src="img/fundos/feixes.webp" alt="Colunas de cor" loading="lazy" width="320" height="180"><figcaption>Colunas de cor</figcaption></figure>
+    <figure><img src="img/fundos/p-parede.webp" alt="Parede de palavras" loading="lazy" width="320" height="180"><figcaption>Parede de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-bandeira.webp" alt="Bandeira" loading="lazy" width="320" height="180"><figcaption>Bandeira</figcaption></figure>
+    <figure><img src="img/fundos/p-espiral.webp" alt="Espiral de palavras" loading="lazy" width="320" height="180"><figcaption>Espiral de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-faixas.webp" alt="Fitas de palavras" loading="lazy" width="320" height="180"><figcaption>Fitas de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-gigante.webp" alt="Palavra gigante" loading="lazy" width="320" height="180"><figcaption>Palavra gigante</figcaption></figure>
+    <figure><img src="img/fundos/p-flutuando.webp" alt="Palavras flutuando" loading="lazy" width="320" height="180"><figcaption>Palavras flutuando</figcaption></figure>
+    <figure><img src="img/fundos/p-globo.webp" alt="Globo de palavras" loading="lazy" width="320" height="180"><figcaption>Globo de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-espelho.webp" alt="Palavra no horizonte" loading="lazy" width="320" height="180"><figcaption>Palavra no horizonte</figcaption></figure>
+    <figure><img src="img/fundos/p-painel.webp" alt="Painel de lâmpadas" loading="lazy" width="320" height="180"><figcaption>Painel de lâmpadas</figcaption></figure>
+    <figure><img src="img/fundos/p-cilindros.webp" alt="Rolos de palavras" loading="lazy" width="320" height="180"><figcaption>Rolos de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-fumaca.webp" alt="Palavra de fumaça" loading="lazy" width="320" height="180"><figcaption>Palavra de fumaça</figcaption></figure>
+    <figure><img src="img/fundos/p-piso.webp" alt="Corredor de palavras" loading="lazy" width="320" height="180"><figcaption>Corredor de palavras</figcaption></figure>
+    <figure><img src="img/fundos/p-linhas.webp" alt="Linhas em relevo" loading="lazy" width="320" height="180"><figcaption>Linhas em relevo</figcaption></figure>
+    <figure><img src="img/fundos/p-pontos.webp" alt="Palavra em pontos" loading="lazy" width="320" height="180"><figcaption>Palavra em pontos</figcaption></figure>
+    <figure><img src="img/fundos/p-raios.webp" alt="Luz pelas letras" loading="lazy" width="320" height="180"><figcaption>Luz pelas letras</figcaption></figure>
+  </div>
+  <p class="larg mais"><button class="bt bt-s" type="button" data-mostra="mural-fundos">Ver os 68 fundos</button></p>
+
+  <div class="larg formas">
+    <h3 class="sub">O telão pode ter qualquer forma</h3>
+    <div class="tres">
+      <div><div class="forma emenda" aria-hidden="true"><i></i><i></i></div><h4>Vários projetores, uma imagem</h4><p>As bordas se encontram com emenda suave, sem faixa clara no meio.</p></div>
+      <div><div class="forma torta" aria-hidden="true"><i></i></div><h4>Parede torta, curva ou recortada</h4><p>Puxe os cantos até encaixar, curve as bordas e arredonde o que precisar.</p></div>
+      <div><div class="forma paineis" aria-hidden="true"><i></i><i></i><i></i></div><h4>Painéis de LED separados</h4><p>Uma imagem só dividida entre eles, ou um conteúdo diferente em cada um.</p></div>
+    </div>
+  </div>
+
+  <div class="larg duas retorno-bloco">
+    <div class="retorno" role="img" aria-label="Tela de retorno: letra atual, relógio e a próxima estrofe"><p class="r-topo"><span>O céu anuncia · Verso 1</span><span>19:42</span></p><p class="r-letra">O céu inteiro anuncia<br>A tua glória<br>A noite conta em silêncio<br>A tua história</p><p class="r-prox"><b>Próxima · Pré-refrão</b>Toda luz que nasce<br>Nasce por tua voz</p></div>
+    <div><h3 class="sub">Quem está no palco também vê</h3><p>A tela de retorno mostra a letra atual, a próxima estrofe, o relógio e os recados da equipe. Ela sai em outro monitor ou no navegador de uma TV, tablet ou celular.</p></div>
+  </div>
+</section>
+
+<section class="bloco larg" id="luzes">
+  <h2>Luzes: o palco acompanha o telão</h2>
+  <p class="guia">Ligue “Seguir o telão” e os refletores pegam a cor do fundo que está passando. Você monta e testa as cenas no palco 3D, mesmo sem nenhum aparelho ligado.</p>
+  <div class="compara">
+    <div class="chaves"><button type="button" data-luz="luzes" aria-pressed="false">Cena guardada</button><button type="button" data-luz="luzes-telao" aria-pressed="true">Seguir o telão</button></div>
+    <figure class="tela" style="--pos:42% 30%"><img id="foto-luz" src="img/telas/luzes-telao.webp" srcset="img/telas/luzes-telao-m.webp 960w, img/telas/luzes-telao.webp 1920w" sizes="(max-width:1240px) 100vw, 1180px" alt="Aba Iluminação com o palco em 3D, os aparelhos e os efeitos" loading="lazy" width="1920" height="1080"></figure>
+  </div>
+  <dl class="itens tres-col">
+    <dt>Aparelhos</dt><dd>PAR LED, ribalta, cowbell, moving, strobo e piso de LED, cada um com os seus canais.</dd>
+    <dt>Ligação</dt><dd>Interfaces USB Enttec Pro e Open DMX, ou pela rede com Art-Net e sACN.</dd>
+    <dt>Cenas e sequências</dt><dd>Quantas quiser, com passagem gradual e ritmo marcado na tecla TAP.</dd>
+    <dt>Efeitos prontos</dt><dd>Cor, brilho, strobo, movimento e 16 desenhos para o piso. Dois podem rodar juntos.</dd>
+    <dt>Luz por parte da música</dt><dd>Verso com uma cena, refrão com outra. A troca acontece quando a estrofe muda.</dd>
+    <dt>Automático</dt><dd>O programa escolhe e troca os efeitos quando não há ninguém na luz.</dd>
+  </dl>
+</section>
+
+<section class="bloco larg" id="macros">
+  <h2>Macros: monte a sequência uma vez</h2>
+  <p class="guia">Encaixe blocos e o ALTARIS faz sozinho: conta o tempo, pisca a luz, troca o fundo, corta a câmera. Uma macro começa no botão, numa tecla, em dia e hora marcados ou quando a música chega ao refrão.</p>
+  <figure class="tela" style="--pos:18% 40%"><img src="img/telas/macro.webp" srcset="img/telas/macro-m.webp 960w, img/telas/macro.webp 1348w" sizes="(max-width:1240px) 100vw, 1180px" alt="Macro com blocos: contagem regressiva, luz piscando, strobo nos últimos segundos e boas-vindas no final" loading="lazy" width="1348" height="549"><figcaption>Esta macro conta 1 minuto, pisca a luz no ritmo, usa strobo nos últimos segundos e termina com “Sejam bem-vindos”.</figcaption></figure>
+  <h3 class="sub">15 já vêm prontas</h3>
+  <ul class="prontas"><li>Contagem com luz piscando</li><li>Virada de ano</li><li>Início do culto</li><li>Música com luz</li><li>Refrão com strobo</li><li>Luz para cada parte da música</li><li>Último refrão mais forte</li><li>Momento de oração</li><li>Câmera segue a fala</li><li>Revezar câmeras na live</li><li>Câmera caiu</li><li>Volta do intervalo</li><li>Versículos em sequência</li><li>Preparar o culto</li><li>Encerramento</li></ul>
+</section>
+
+<section class="bloco larg" id="celulares">
+  <h2>Dois apps para o celular</h2>
+  <div class="app">
+    <div class="fone deitado" role="img" aria-label="Ilustração do celular filmando, com o aviso Ao vivo"><img src="img/cam/2.webp" alt="" loading="lazy" width="1280" height="720"><span>AO VIVO</span></div>
+    <div>
+      <p class="nome-app"><img src="img/simbolo.webp" alt="" width="52" height="29" loading="lazy"><b>Altaris</b></p>
+      <h3>Transforma o celular em câmera</h3>
+      <p>Abra, conecte e filme deitado, com a câmera de trás. A imagem vai para o computador pelo <span class="nb">Wi-Fi</span>.</p>
+      <ul class="lista"><li>Zoom, foco e claridade com o dedo, e botões para trocar de lente</li><li>Estabilização e uma linha para manter a câmera reta</li><li>Segue o rosto sozinho</li><li>Tira foto sem parar o vídeo e manda para o computador</li><li>Continua enviando com a tela apagada</li><li>Modo demonstração, para conhecer sem computador</li></ul>
+    </div>
+  </div>
+  <div class="app inv">
+    <div class="fone em-pe"><img src="img/telas/controller-macros.webp" alt="Altaris Controller com o telão no topo e botões de macros" loading="lazy" width="720" height="1010"></div>
+    <div>
+      <p class="nome-app"><img src="img/simbolo-controller.webp" alt="" width="40" height="30" loading="lazy"><b>Altaris Controller</b></p>
+      <h3>Comanda o programa de qualquer lugar do salão</h3>
+      <p>Mostra o telão ao vivo e controla câmeras, músicas, Bíblia, mídia, luzes e macros.</p>
+      <ul class="lista"><li>Reconhece a música pela letra cantada e já deixa a tela pronta</li><li>Manda fotos e vídeos do celular para o telão</li><li>Envia recados para a tela de retorno do palco</li><li>Marca o ritmo da luz tocando na tela</li><li>Cada pessoa mexe só na área que você liberar</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="bloco larg" id="funcoes">
+  <h2>Tudo o que vem no programa</h2>
+  <p class="guia">Abra cada área para ver a lista completa.</p>
+  <div class="tudo">
+    <details open><summary>Transmissão e gravação</summary><ul>
+      <li>8 fontes: celulares, USB, câmeras de rede (RTSP) e NDI</li><li>Qualidade 720p ou 1080p, escolhida no computador</li><li>Corte seco e transições</li><li>Modo estúdio, para preparar antes de pôr no ar</li><li>Janela sobre a imagem e lado a lado</li><li>8 modelos de letreiro, texto rolante, logo e relógio</li><li>Imagem ou vídeo de espera com contagem</li><li>Letra e versículo como legenda na live</li><li>YouTube por RTMP e destinos extras</li><li>Gravação em MP4, com marcadores de tempo</li><li>Áudio com medidor, volume e mudo</li><li>Conferência antes de entrar ao vivo</li></ul></details>
+    <details><summary>Músicas, Bíblia e mídia</summary><ul>
+      <li>Letras próprias, importadas ou buscadas na internet</li><li>Partes da música com cores: verso, pré-refrão, refrão, ponte</li><li>Escolha de quantas linhas aparecem por tela</li><li>41 estilos de letra animada, 71 fontes, 7 destaques para palavras</li><li>Estilo, fundo e cor diferentes em cada estrofe</li><li>Bíblia Almeida 1911 e Bíblia Livre, com busca por palavra</li><li>Importação de outras versões da Bíblia</li><li>Fotos e vídeos, com prévia antes de mostrar</li><li>Temas para música e para Bíblia</li><li>Vídeo MP4 com a letra da música</li></ul></details>
+    <details><summary>Telão</summary><ul>
+      <li>50 fundos de imagem e 18 com palavra</li><li>18 movimentos e 20 tipos de partículas</li><li>Mixer com dois fundos, câmera, mídia e texto</li><li>Contagem regressiva em 8 estilos</li><li>Passagem gradual entre telas</li><li>Vários projetores com emenda suave</li><li>Ajuste de cantos, curvas e bordas arredondadas</li><li>Painéis de LED com conteúdo próprio</li><li>Área da letra separada da área do fundo</li><li>Tela de retorno em monitor ou navegador</li></ul></details>
+    <details><summary>Iluminação</summary><ul>
+      <li>Palco em 3D para montar e testar</li><li>PAR, ribalta, cowbell, moving, strobo e piso de LED</li><li>Enttec Pro, Open DMX, Art-Net e sACN</li><li>Cenas e sequências sem limite</li><li>Cerca de 42 efeitos e mais 16 para o piso</li><li>Mistura de dois efeitos</li><li>Seguir a cor do telão</li><li>Luz por parte da música</li><li>Ritmo por toque ou digitado em BPM</li><li>Blackout, flash e modo automático</li></ul></details>
+    <details><summary>Macros e integrações</summary><ul>
+      <li>Editor de blocos com mais de 40 ações</li><li>15 macros prontas</li><li>Início por tecla, horário, parte da música, MIDI ou celular</li><li>NDI de entrada e de saída</li><li>Teclados e controladores MIDI</li><li>OSC e HTTP para conversar com outros sistemas</li><li>Liga e desliga projetores por PJLink</li><li>Câmeras PTZ por ONVIF, VISCA e NDI</li></ul></details>
+    <details><summary>Equipe e segurança</summary><ul>
+      <li>Vários computadores na mesma sessão</li><li>Permissão por pessoa e por área</li><li>Trava da mesa com senha</li><li>Salva sozinho e recupera o trabalho se faltar energia</li><li>Desfazer com Ctrl+Z em todo o programa</li><li>Cópias de segurança e modo seguro</li><li>Monitor de câmeras, rede, som e desempenho</li><li>Relatório da sessão</li><li>Atualização automática do programa e dos apps</li></ul></details>
+  </div>
+</section>
+
+<section class="bloco larg" id="baixar">
+  <h2>Baixar o ALTARIS</h2>
+  <p class="guia">Comece pelo programa do computador. Os apps trabalham junto com ele, e os três se atualizam sozinhos depois de instalados.</p>
+  <div class="pc">
+    <img src="img/icone.png" alt="" width="256" height="256" loading="lazy">
+    <div>
+      <h3>ALTARIS para Windows</h3>
+      <p class="miudo">Beta, versão <span data-pc-versao>3.0.1</span>. Windows 10 ou 11 de 64 bits. Cerca de 90 MB.</p>
+      <p class="acoes"><a class="bt bt-g" data-pc href="https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.0.1.exe">Baixar para Windows</a><a class="bt bt-s" data-pc-zip href="https://github.com/Maickson1/altaris-atualiza-es/raw/main/versoes/ALTARIS-Instalador-3.0.1.zip">Baixar em .zip</a></p>
+      <p class="miudo so-celular">Você está no celular. Abra este site no computador para baixar o programa.</p>
+    </div>
+  </div>
+  <div class="plataformas">
+    <article><img src="img/simbolo.webp" alt="" width="52" height="29" loading="lazy"><h3>Altaris</h3><p>O celular vira câmera.</p><p class="miudo">Beta, versão <span data-cam-versao>0.8.0</span>. Android 8 ou mais novo. 1,2 MB.</p><a class="bt bt-p" href="https://github.com/Maickson1/altaris-atualiza-es/raw/main/apps/Altaris.apk">Baixar para Android</a></article>
+    <article><img src="img/simbolo-controller.webp" alt="" width="40" height="30" loading="lazy"><h3>Altaris Controller</h3><p>O celular vira controle remoto.</p><p class="miudo">Beta, versão <span data-ctl-versao>1.9.0</span>. Android 8 ou mais novo. 1,2 MB.</p><a class="bt bt-p" href="https://github.com/Maickson1/altaris-atualiza-es/raw/main/apps/AltarisController.apk">Baixar para Android</a></article>
+    <article class="futuro"><h3>iPhone e iPad</h3><p>Os apps para iOS estão nos planos. Ainda não há data.</p><p class="selo">Em breve</p></article>
+    <article class="futuro"><h3>Mac</h3><p>O programa para macOS também está nos planos. Ainda não há data.</p><p class="selo">Em breve</p></article>
+  </div>
+  <div class="instalar">
+    <div><h3>Instalar no Windows</h3><ol><li>Abra o arquivo baixado.</li><li>Se aparecer “O Windows protegeu o computador”, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. O aviso aparece porque o instalador ainda não tem assinatura digital.</li><li>Siga o instalador. Ele já libera a conexão dos celulares no firewall.</li></ol><p class="miudo">Em alguns computadores com Windows 11, o Controle Inteligente de Aplicativos bloqueia programas sem assinatura e não mostra essa opção.</p></div>
+    <div><h3>Instalar no Android</h3><ol><li>Baixe o app pelo navegador do celular e toque no arquivo.</li><li>Se o Android pedir, permita instalar apps dessa fonte.</li><li>Conecte o celular no mesmo <span class="nb">Wi-Fi</span> do computador e digite o código de 6 números.</li></ol><p class="miudo">Com o programa aberto, os apps também podem ser baixados pelo QR em Configurações › Celulares, sem internet.</p></div>
+    <div><h3>O que é bom ter</h3><ul class="lista"><li>Roteador <span class="nb">Wi-Fi</span> de 5 GHz perto do palco</li><li>Computador ligado no roteador por cabo</li><li>Uma segunda saída de vídeo para o telão</li><li>Carregador nos celulares que vão filmar</li></ul></div>
+  </div>
+</section>
+
+<section class="bloco larg beta" id="beta">
+  <h2>O que significa estar em Beta</h2>
+  <div class="duas-t"><p>O ALTARIS já funciona e recebe novidades com frequência, mas ainda está sendo testado. Pode haver falhas, e nem toda marca de câmera, projetor ou interface de luz foi experimentada com ele.</p><p>Antes de usar num evento importante, faça um ensaio completo no lugar, com os mesmos aparelhos. Quando sai uma versão nova, o programa avisa e se atualiza ao abrir.</p></div>
+</section>
+
+<section class="bloco larg perguntas" id="perguntas">
+  <h2>Perguntas comuns</h2>
+  <div>
+    <details><summary>Precisa de internet?</summary><p>Para usar as câmeras, o telão e as luzes, não. Tudo passa pelo <span class="nb">Wi-Fi</span> local. A internet é usada para transmitir ao vivo, buscar letras e atualizar.</p></details>
+    <details><summary>Quantos celulares posso ligar?</summary><p>Até 8 câmeras ao mesmo tempo, somando celulares, USB, rede e NDI. O número que roda bem depende do computador e do <span class="nb">Wi-Fi</span>.</p></details>
+    <details><summary>Funciona em computador simples?</summary><p>O programa tem um modo leve para máquinas mais fracas. Se ficar pesado, use as câmeras em 720p e menos aparelhos ligados.</p></details>
+    <details><summary>As músicas já vêm no programa?</summary><p>Não. Você digita, importa ou busca a letra na internet. A igreja continua responsável pelos direitos das músicas que usa e transmite.</p></details>
+    <details><summary>Preciso ter luz DMX ou NDI?</summary><p>Não. Cada área funciona sozinha. Dá para usar só a projeção, só a transmissão ou só a luz. Para NDI, é preciso instalar o componente gratuito da NDI.</p></details>
+    <details><summary>Tem para iPhone ou Mac?</summary><p>Ainda não. As duas versões serão lançadas no futuro. Por enquanto, os apps são para Android e o programa é para Windows.</p></details>
+    <details><summary>Como recebo as versões novas?</summary><p>O ALTARIS procura atualização quando abre. Os apps se atualizam pelo próprio computador quando se conectam a ele.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="larg">
+    <p class="marca"><img src="img/simbolo.webp" alt="" width="52" height="29" loading="lazy"><span>ALTARIS</span></p>
+    <p class="acoes"><a class="bt bt-p" href="#baixar">Baixar a versão Beta</a></p>
+    <p class="miudo">As telas são do ALTARIS 3.0.1. As câmeras, os nomes e as músicas são exemplos criados para este site. Windows, Android, YouTube, iPhone e Mac são marcas dos seus donos. NDI® é marca registrada da Vizrt NDI AB.</p>
+  </div>
+</footer>
+
+<dialog id="lupa" aria-label="Imagem ampliada"><button type="button" class="bt bt-p" data-fecha>Fechar</button><div><img alt=""></div></dialog>
+<script src="js/site.js" defer></script>
+</body>
+</html>
