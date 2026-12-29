@@ -28,42 +28,18 @@ if(!calmo&&matchMedia('(hover:hover)').matches){
   $$('.arquivos li').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 }
 
-/* telao da foto */
-var clipes=[['aurora','#1fae8a','O céu anuncia'],['fogo','#ff6a1f','Acende em nós'],['mar','#1fa3d8','Profundo mar'],['trigo','#d99a2b','Meu pastor'],['palco','#7a5cff','Toda a terra'],['neon','#ff4f86','Bem-vindos']];
-var n=0, video=$('.telao video'), fotos=$$('.telao img'), paredes=$$('.parede'), prox=$('[data-proxima]'), bp=$('[data-pausa]'), parado=calmo, vendo=false, relogio=0, cor='#1e7bff';
-fotos[0].classList.add('some'); paredes[0].classList.add('some');
-function troca(par,src){par[0].src=src;var a=par[0],b=par[1];(a.decode?a.decode():Promise.resolve()).catch(function(){}).then(function(){a.classList.remove('some');b.classList.add('some')});par.reverse()}
-function toca(){
-  clearTimeout(relogio);
-  if(parado||!vendo||document.hidden){video.pause();return}
-  var u='video/'+clipes[n][0]+'.mp4';
-  if(video.getAttribute('src')!==u){video.classList.remove('toca');video.src=u}
-  var p=video.play(); if(p&&p.catch)p.catch(function(){});
-  relogio=setTimeout(avanca,8000);
-}
-video.addEventListener('playing',function(){video.classList.add('toca')});
-function avanca(){
-  n=(n+1)%clipes.length; var c=clipes[n], d=clipes[(n+1)%clipes.length];
-  video.classList.remove('toca'); troca(fotos,'img/palco/'+c[0]+'.webp'); troca(paredes,'img/palco/'+c[0]+'-b.webp');
-  $('img',prox).src='img/palco/'+d[0]+'-p.webp'; $('b',prox).textContent=d[2];
-  pinta(); setTimeout(toca,calmo?0:700);
-}
-prox.addEventListener('click',avanca);
-function estado(){bp.setAttribute('aria-pressed',parado);bp.setAttribute('aria-label',parado?'Ligar o telão':'Pausar o telão')}
-bp.addEventListener('click',function(){parado=!parado;estado();toca()}); estado();
-document.addEventListener('visibilitychange',toca);
-
 /* a cor do brilho muda com a parte da pagina */
 var parte='inicio';
-function pinta(){raiz.style.setProperty('--luz',parte==='inicio'?clipes[n][1]:parte==='cameras'?'#c9762f':parte==='luzes'||parte==='controle'?'#4b5bff':'#1e7bff')}
+var vivo=window.Altaris||{}, CORES={cameras:'#c9762f',telao:'#1fa88f',letras:'#1e7bff',luzes:'#4b5bff',musica:'#8a3cff',controle:'#2f6bff'};
+function pinta(){raiz.style.setProperty('--luz',parte==='inicio'&&vivo.capaCor||CORES[parte]||'#1e7bff')}
+vivo.pinta=pinta;
 if(tem){
-  new IntersectionObserver(function(l){vendo=l[l.length-1].isIntersecting;toca()}).observe($('.palco'));
   var os=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){parte=x.target.id||'inicio';pinta()}})},{rootMargin:'-49% 0px -49% 0px'});
   $$('main>section').forEach(function(s){os.observe(s)});
 }
 
 /* movimentos ligados a rolagem */
-var topo=$('.topo'), palco=$('.palco'), fp=$('.foto-palco'), pq=$('.proxima'), prog=$('.programa'), passos=$$('.passos li'), filas=$$('[data-fila]'), px=$$('[data-paralaxe],[data-sobe]'), lz=$('.luzes'), larga=matchMedia('(min-width:941px)'), pede=0;
+var topo=$('.topo'), palco=$('.palco'), fp=$('.foto-palco'), pq=$('.proxima'), prog=$('.programa'), passos=$$('.passos li'), filas=$$('[data-fila]'), larga=matchMedia('(min-width:941px)'), pede=0;
 function quadro(){
   pede=0; var h=innerHeight, r;
   topo.classList.toggle('rolou',scrollY>30);
@@ -73,10 +49,9 @@ function quadro(){
     r=prog.getBoundingClientRect(); var i=Math.min(passos.length-1,Math.floor(trava(-r.top/(r.height-h))*passos.length));
     passos.forEach(function(x,k){x.classList.toggle('aqui',k===i);x.classList.toggle('foi',k<i)});
   }
+  if(vivo.celular)vivo.celular(h);
   if(calmo)return;
   filas.forEach(function(x){var b=x.parentNode.getBoundingClientRect(),t=trava((h-b.top)/(h+b.height)),s=x.scrollWidth-innerWidth;x.style.setProperty('--x',(x.dataset.fila<0?-s*(.06+t*.62):-s*(.72-t*.62)).toFixed(1)+'px')});
-  px.forEach(function(x){var b=x.parentNode.getBoundingClientRect();x.style.setProperty('--p',trava((h-b.top)/(h+b.height)).toFixed(4))});
-  r=lz.getBoundingClientRect(); lz.style.setProperty('--p',trava((h-r.top)/(h+r.height)).toFixed(4));
 }
 function rola(){if(!pede)pede=requestAnimationFrame(quadro)}
 addEventListener('scroll',rola,{passive:true}); addEventListener('resize',rola); addEventListener('load',rola); quadro();
