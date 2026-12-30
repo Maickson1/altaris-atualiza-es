@@ -2,15 +2,15 @@
  "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
  "arquivos": {
   "pc": {
-   "versao": "3.1.0",
+   "versao": "3.1.1",
    "data": "2026-12-30",
-   "bytes": 92581126,
-   "sha256": "2565586f0d8b5e6effa9749d76ec33c0b635b599143bc90fed6d948ff966a6e9"
+   "bytes": 92611584,
+   "sha256": "574bdab620137a068ae4fe5b432ce38aba85454c75485e0d17b1276d65c44402"
   },
   "pc_zip": {
-   "versao": "3.1.0",
-   "bytes": 92581332,
-   "sha256": "95c46cc50b526b0ca88a9c6681dcadbb078121d60652062b663bb560abdebcb6"
+   "versao": "3.1.1",
+   "bytes": 92611790,
+   "sha256": "b371b520135a042621f6a7221ad29d17ad2a4ccfdaaf526f4d1cec23a206d699"
   },
   "altaris": {
    "versao": "0.8.0",
@@ -26,6 +26,13 @@
   }
  },
  "versoes": [
+  {
+   "versao": "3.1.1",
+   "data": "2026-12-30",
+   "melhorias": ["A placa de vídeo é tentada de novo sozinha quando falha", "Sem a placa de vídeo, cada fundo continua com a própria cara", "Aviso na tela, com um clique para voltar ao normal"],
+   "correcoes": ["Fundos animados trocados e repetidos depois da atualização", "Modo seguro ligado por engano na primeira abertura"],
+   "conhecidos": ["O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
+  },
   {
    "versao": "3.1.0",
    "data": "2026-12-30",
