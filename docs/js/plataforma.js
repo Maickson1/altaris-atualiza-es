@@ -26,15 +26,14 @@ function corre(el,ms){if(el.anda){el.anda.cancel();el.anda=null}if(ms&&el.animat
   addEventListener('scroll',function(){if(!pede)pede=requestAnimationFrame(ve)},{passive:true});ve();
 })();
 
-/* ---------------------------------------------------------------- abertura: a palavra troca a tela do programa e a do celular */
+/* ---------------------------------------------------------------- varios computadores: a letra muda nos tres */
 (function(){
-  var s=$('.ab'); if(!s)return;
-  var bs=$$('.ab-sub button',s), js=$$('.janela img',s), fs=$$('.fone img',s), par={projecao:'musicas',cameras:'transmissao',audio:'transmissao',luzes:'luzes'}, COR={projecao:'#5b2f8f',cameras:'#0f8f86',audio:'#2f9e5b',luzes:'#1291b8'};
-  var n=0, mao=calmo, vis=false, id=0, A=window.Altaris=window.Altaris||{};
-  function mostra(i){n=i;var a=bs[i].dataset.area;marca(bs,bs[i]);js.forEach(function(x){x.classList.toggle('on',x.dataset.area===a)});fs.forEach(function(x){x.classList.toggle('on',x.dataset.fone===par[a])});s.style.setProperty('--luz',COR[a]);A.capaCor=COR[a];if(A.pinta)A.pinta()}
-  function gira(){clearTimeout(id);if(vis&&!mao)id=setTimeout(function(){mostra((n+1)%bs.length);gira()},4200)}
+  var s=$('#sessao'); if(!s)return;
+  var bs=$$('[data-letra]',s), ts=$$('.pc-t',s), n=0, mao=calmo, vis=false, id=0;
+  function mostra(i){n=i;marca(bs,bs[i]);ts.forEach(function(t){$$('img',t).forEach(function(x,k){x.classList.toggle('on',k===i)})})}
+  function gira(){clearTimeout(id);if(vis&&!mao)id=setTimeout(function(){mostra((n+1)%3);gira()},4200)}
   bs.forEach(function(b,i){b.addEventListener('click',function(){mao=true;clearTimeout(id);mostra(i)})});
-  s.style.setProperty('--luz',COR.projecao); quando($('.janela',s),function(v){vis=v;gira()},{threshold:.2});
+  quando($('.ss-cena',s),function(v){vis=v;gira()},{threshold:.35});
 })();
 
 /* ---------------------------------------------------------------- mixer de audio que funciona */

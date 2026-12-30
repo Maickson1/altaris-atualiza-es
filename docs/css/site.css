@@ -52,16 +52,14 @@ main{position:relative;z-index:1}
 .acoes{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center}
 
 
-/* foto do culto: o telao da foto e o do ALTARIS */
-.palco{height:175vh;height:175svh}
+/* palco: ver plataforma.css */
 .fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.foto-palco{--f:0;position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc((1 - var(--f))*9%) calc((1 - var(--f))*8%) round calc((1 - var(--f))*28px))}
-.cena-foto,.cena-luz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.foto-palco{overflow:hidden}
+.cena-foto,.cena-luz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cena-luz{opacity:0;transition:opacity 1.2s}
 .cena-luz.pronta{opacity:1}
-.proxima{position:absolute;right:var(--lado);bottom:max(4vh,20px);display:flex;gap:8px;opacity:0;visibility:hidden;translate:0 30px;transition:opacity .6s,translate .8s var(--curva),visibility .6s}
-.proxima.on{opacity:1;visibility:visible;translate:none}
-.proxima button{border:0;border-radius:14px;background:rgba(14,16,20,.88);color:#fff;font:inherit;cursor:pointer;transition:background-color .2s}
+.proxima{display:flex;gap:8px}
+.proxima button{border:0;border-radius:14px;color:#fff;font:inherit;cursor:pointer;transition:background-color .2s}
 .proxima button:hover{background:#262b34}
 .proxima [data-proxima]{display:flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;text-align:left}
 .proxima img{width:124px;height:auto;border-radius:8px}
@@ -423,14 +421,6 @@ dialog::backdrop{background:rgba(4,5,7,.72)}
 @keyframes pulsa{50%{opacity:.55}}
 
 @media(max-width:940px){
-}
-@media(max-width:760px),(max-aspect-ratio:1/1){
-  .palco{height:auto}
-  .palco .fixo{position:relative;height:auto;aspect-ratio:1/1.12;margin-inline:max(14px,2vw);border-radius:18px;background:#050608}
-  .foto-palco{clip-path:none}
-  .proxima{left:10px;right:10px;bottom:10px;opacity:1;visibility:visible;translate:none}
-  .proxima [data-proxima]{flex:1;padding:6px}.proxima img{width:88px}
-  .proxima button{background:#16191f}
 }
 @media(max-width:760px){
   body{font-size:17px}

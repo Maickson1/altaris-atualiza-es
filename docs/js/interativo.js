@@ -8,17 +8,17 @@ var marca=function(l,x){l.forEach(function(y){y.setAttribute('aria-pressed',y===
 var liga=function(b,v){b.setAttribute('aria-pressed',!!v)};
 window.Altaris={capaCor:null};
 /* os refletores seguem o mouse; parado, voltam a danca deles */
-function holofote(caixa,p){
+function holofote(caixa,p,ref){
   var h={x:.5,y:.5,tx:.5,ty:.5,k:0,ate:0}; if(calmo||!p)return function(){};
-  caixa.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=caixa.getBoundingClientRect();h.tx=(e.clientX-r.left)/r.width;h.ty=(e.clientY-r.top)/r.height;h.ate=performance.now()+2600},{passive:true});
+  caixa.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=(ref||caixa).getBoundingClientRect();h.tx=(e.clientX-r.left)/r.width;h.ty=(e.clientY-r.top)/r.height;h.ate=performance.now()+2600},{passive:true});
   caixa.addEventListener('pointerleave',function(){h.ate=0});
   return function(dt){var q=performance.now()<h.ate?1:0;h.k+=(q-h.k)*Math.min(1,dt*(q?3.2:1.3));h.x+=(h.tx-h.x)*Math.min(1,dt*4.5);h.y+=(h.ty-h.y)*Math.min(1,dt*4.5);if(h.k>.003)A.mira(p,h.x,h.y,h.k)};
 }
 
 /* roda so o que esta na tela; se a placa nao acompanha, diminui o desenho */
 function vivo(caixa,desenha,telas,maximo){
-  var vis=false,id=0,t=calmo?6:Math.random()*4,ult=0,soma=0,n=0,k=1, v={parado:calmo,t:function(){return t}};
-  function mede(){(telas||[]).forEach(function(c){var r=c.getBoundingClientRect();if(!r.width)return;var m=Math.min(maximo||1920,r.width*Math.min(devicePixelRatio||1,2))*k,w=Math.max(2,Math.round(m)),h=Math.max(2,Math.round(m*r.height/r.width));if(Math.abs(c.width-w)>2||Math.abs(c.height-h)>2){c.width=w;c.height=h}})}
+  var vis=false,id=0,t=calmo?6:Math.random()*4,ult=0,soma=0,n=0,k=1, v={parado:calmo,escala:1,t:function(){return t}};
+  function mede(){(telas||[]).forEach(function(c){var r={width:c.offsetWidth,height:c.offsetHeight};if(!r.width)return;var m=Math.min(maximo||1920,r.width*Math.min(devicePixelRatio||1,2)*v.escala)*k,w=Math.max(2,Math.round(m)),h=Math.max(2,Math.round(m*r.height/r.width));if(Math.abs(c.width-w)>2||Math.abs(c.height-h)>2){c.width=w;c.height=h}})}
   function passo(x){
     id=0; if(!vis||document.hidden)return; var dt=ult?Math.min(.1,(x-ult)/1000):0; ult=x;
     if(!v.parado)t+=dt; desenha(t,dt);
@@ -31,7 +31,7 @@ function vivo(caixa,desenha,telas,maximo){
   document.addEventListener('visibilitychange',v.pede); addEventListener('resize',v.mede); return v;
 }
 function palco(id,cena){var c=$(id);try{var p=A&&A.Palco(c,cena);if(p){p.carregado.then(function(){c.classList.add('pronta')},function(){});c.addEventListener('webglcontextlost',function(){c.classList.remove('pronta')});}return p}catch(e){return null}}
-function mouse(caixa,p){if(p&&!calmo&&matchMedia('(hover:hover)').matches)caixa.addEventListener('pointermove',function(e){var r=caixa.getBoundingClientRect();p.mouse=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]},{passive:true})}
+function mouse(caixa,p,ref){if(p&&!calmo&&matchMedia('(hover:hover)').matches)caixa.addEventListener('pointermove',function(e){var r=(ref||caixa).getBoundingClientRect();p.mouse=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]},{passive:true})}
 function tela2d(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function imagem(u){var i=new Image();i.decoding='async';i.src=u;return i}
 function cobre(x,i,w,h){var iw=i.videoWidth||i.naturalWidth||i.width,ih=i.videoHeight||i.naturalHeight||i.height;if(!iw)return;var s=Math.max(w/iw,h/ih);x.drawImage(i,(w-iw*s)/2,(h-ih*s)/2,iw*s,ih*s)}
@@ -43,7 +43,8 @@ var SL=[
  {v:'trigo',n:'Meu pastor',b:'#d99a2b',c:['#ffc864','#ff9a2e'],mov:'oito',abre:.45},
  {v:'palco',n:'Toda a terra',b:'#7a5cff',c:['#8a4dff','#ff3fb4'],mov:'varredura',abre:.2}];
 (function(){
-  var caixa=$('.palco .fixo'), p=palco('#cena-capa','culto'), src=tela2d(1280,720), x=src.getContext('2d',{alpha:false}), n=0, ant=0, k=1, prox=$('[data-proxima]'), bp=$('[data-pausa]'), dono=!calmo, relogio=0, alvo=holofote(caixa,p);
+  var caixa=$('.palco .fixo'), p=palco('#cena-capa','culto'), src=tela2d(1280,720), x=src.getContext('2d',{alpha:false}), n=0, ant=0, k=1, prox=$('[data-proxima]'), bp=$('[data-pausa]'), dono=!calmo, relogio=0, alvo=holofote(caixa,p,$('.foto-palco'));
+  var espelho=$('#cena-espelho'); /* o celular mostra a mesma imagem que esta no ar */
   SL.forEach(function(s){s.img=imagem('img/palco/'+s.v+'.webp');s.cor=s.c.map(function(c){return A?A.hex(c):0})});
   function clipe(s){if(!s.video){s.video=document.createElement('video');s.video.muted=s.video.loop=s.video.playsInline=true;s.video.setAttribute('muted','');s.video.setAttribute('playsinline','');s.video.preload='auto';s.video.src='video/'+s.v+'.mp4'}return s.video}
   function quadro(s){var v=s.video;return v&&v.readyState>1&&(v.currentTime>0||!v.paused)?v:s.img.complete&&s.img.naturalWidth?s.img:null}
@@ -53,9 +54,10 @@ var SL=[
     p.fonte=src; p.foco=[.5,.12]; var c1=A.mist(a.cor[0],b.cor[0],e),c2=A.mist(a.cor[1],b.cor[1],e), r={cor1:c1,cor2:c2,dupla:1,vel:.24,forca:.62,geral:1};
     r.mov=a.mov;r.abre=a.abre; A.aplica(p,t,r);
     if(e>0){var g=p.luz.map(function(l){return l.a});r.mov=b.mov;r.abre=b.abre;A.aplica(p,t,r);p.luz.forEach(function(l,i){l.a=g[i]+(l.a-g[i])*suave(k*1.0)})}
-    alvo(dt); p.desenha(t); if(k>=1&&a!==b&&a.video){a.video.pause();ant=n}
-  },[$('#cena-capa')],estreita.matches?1100:1920);
-  mouse(caixa,p);
+    alvo(dt); p.desenha(t); if(espelho&&espelho.offsetWidth&&p.longe)espelho.getContext('2d').drawImage(p.tela,0,0,400,225); if(k>=1&&a!==b&&a.video){a.video.pause();ant=n}
+  },[$('#cena-capa')],estreita.matches?2100:1920);
+  mouse(caixa,p,$('.foto-palco'));
+  if(p&&v){p.tela=$('#cena-capa');p.escala=function(x){p.longe=x<1;v.escala=x;v.mede()};Altaris.capa=p}
   function toca(){clearTimeout(relogio);if(!dono||!v||!v.vis||document.hidden){SL.forEach(function(s){if(s.video)s.video.pause()});return}
     var q=clipe(SL[n]).play();if(q&&q.catch)q.catch(function(){}); relogio=setTimeout(function(){clipe(SL[(n+1)%SL.length]);relogio=setTimeout(avanca,3500)},5000)}
   function avanca(){ant=n;n=(n+1)%SL.length;k=0;var d=SL[(n+1)%SL.length];$('img',prox).src='img/palco/'+d.v+'-p.webp';$('b',prox).textContent=d.n;Altaris.capaCor=SL[n].b;if(Altaris.pinta)Altaris.pinta();

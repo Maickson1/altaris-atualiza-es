@@ -94,6 +94,7 @@ function Palco(tela,nome,op){
     }
     var ta=W/H, ex=1,ey=1; if(ta>asp)ey=asp/ta;else ex=ta/asp;
     mx+=(me.mouse[0]-mx)*.06; my+=(me.mouse[1]-my)*.06;
+    if(me.recorte){var q=me.recorte,qx=Math.max(0,Math.floor(q[0]*W)-2),qy=Math.max(0,Math.floor((1-q[1]-q[3])*H)-2);gl.enable(gl.SCISSOR_TEST);gl.scissor(qx,qy,Math.ceil(q[2]*W)+4,Math.ceil(q[3]*H)+4)}
     gl.viewport(0,0,W,H);gl.uniform2f(u.tam,W,H);gl.uniform2f(u.esc,ex,ey);gl.uniform2f(u.off,(1-ex)*me.foco[0],(1-ey)*me.foco[1]);me.corte=[(1-ex)*me.foco[0],(1-ey)*me.foco[1],ex,ey,asp];gl.uniform2f(u.mouse,mx,my);
     gl.uniform4fv(u.rt,c.rt);gl.uniform1f(u.asp,asp);gl.uniform1f(u.t,t);gl.uniform1f(u.modo,c.modo);gl.uniform1f(u.forca,me.forca);gl.uniform1f(u.ambiente,me.ambiente);gl.uniform1f(u.chao,c.chao);
     var a=new Float32Array(N*4),b=new Float32Array(N*4);
