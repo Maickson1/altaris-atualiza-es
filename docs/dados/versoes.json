@@ -2,15 +2,15 @@
  "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
  "arquivos": {
   "pc": {
-   "versao": "3.0.1",
-   "data": "2026-12-28",
-   "bytes": 92501444,
-   "sha256": "91829951d8f14fadd1a89e9c29aee7d0cf6c41d79f5f092b513a81637b0335f1"
+   "versao": "3.1.0",
+   "data": "2026-12-30",
+   "bytes": 92581126,
+   "sha256": "2565586f0d8b5e6effa9749d76ec33c0b635b599143bc90fed6d948ff966a6e9"
   },
   "pc_zip": {
-   "versao": "3.0.1",
-   "bytes": 92501650,
-   "sha256": "b1961f6d8f6031791b176ab6491d06f5aea7c3c0e92788994d127b9be6de730b"
+   "versao": "3.1.0",
+   "bytes": 92581332,
+   "sha256": "95c46cc50b526b0ca88a9c6681dcadbb078121d60652062b663bb560abdebcb6"
   },
   "altaris": {
    "versao": "0.8.0",
@@ -26,6 +26,13 @@
   }
  },
  "versoes": [
+  {
+   "versao": "3.1.0",
+   "data": "2026-12-30",
+   "novos": ["Dois nomes no mesmo fundo, com até 7 formas de um interagir com o outro", "Fundos Fitas trançadas e Sanfona de letras: agora são 20 para escrever", "Cada um dos 70 fundos animados tem a própria letra"],
+   "melhorias": ["Palavras de destaque com o mesmo efeito, mudando a fonte e a cor", "As palavras do fundo recuam enquanto a letra da música está na tela", "Macros trocam os dois nomes do fundo"],
+   "conhecidos": ["O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
+  },
   {
    "versao": "3.0.1",
    "data": "2026-12-28",
