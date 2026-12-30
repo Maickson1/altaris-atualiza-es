@@ -2,15 +2,15 @@
  "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
  "arquivos": {
   "pc": {
-   "versao": "3.1.1",
+   "versao": "3.2.0",
    "data": "2026-12-30",
-   "bytes": 92611584,
-   "sha256": "574bdab620137a068ae4fe5b432ce38aba85454c75485e0d17b1276d65c44402"
+   "bytes": 92666854,
+   "sha256": "46396d0622787ae5429b828e8164bd21c7be484cd72a267c826d7e82ed4a70e2"
   },
   "pc_zip": {
-   "versao": "3.1.1",
-   "bytes": 92611790,
-   "sha256": "b371b520135a042621f6a7221ad29d17ad2a4ccfdaaf526f4d1cec23a206d699"
+   "versao": "3.2.0",
+   "bytes": 92667060,
+   "sha256": "9482e5bf6ef62482b177e07ed3f56e70d23a48557b2f56e2da3ef36e939b9669"
   },
   "altaris": {
    "versao": "0.8.0",
@@ -26,6 +26,13 @@
   }
  },
  "versoes": [
+  {
+   "versao": "3.2.0",
+   "data": "2026-12-30",
+   "novos": ["Letra Contornos: a palavra forte com ecos em contorno, escura no fundo claro e clara no escuro", "Fundo animado claro: Luz da janela", "9 contagens novas: agora são 17", "Botão Contagem na aba Projeção, com todos os modelos em movimento"],
+   "melhorias": ["A contagem fica escura sozinha quando o fundo é claro", "Últimos segundos em dourado e prata, com a luz passando pelo número"],
+   "conhecidos": ["O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
+  },
   {
    "versao": "3.1.1",
    "data": "2026-12-30",
