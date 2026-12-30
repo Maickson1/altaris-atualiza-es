@@ -26,31 +26,41 @@ function corre(el,ms){if(el.anda){el.anda.cancel();el.anda=null}if(ms&&el.animat
   addEventListener('scroll',function(){if(!pede)pede=requestAnimationFrame(ve)},{passive:true});ve();
 })();
 
-/* ---------------------------------------------------------------- blending: cada projetor mostra o seu pedaco; na emenda a luz dos dois se soma */
+/* ---------------------------------------------------------------- blending: sem ele, todo projetor repete a imagem inteira, lado a lado.
+   Com ele, cada um mostra o seu pedaco, eles se sobrepoem e a luz dos dois se soma na emenda. k vai de 0 (repetida) a 1 (uma so) */
 (function(){
   var s=$('#blending'); if(!s)return;
-  var tela=$('.bl-tela',s), cs=$$('canvas',tela), pj=$$('.bl-prj',s), cena=$('.bl-cena',s), bs=$$('[data-bl]',s), ps=$$('[data-prj]',s), r=$('#bl-larg'), out=$('output',s);
-  var W=1500,H=500, o=document.createElement('canvas'), x=o.getContext('2d'), g=document.createElement('canvas'), F=window.AltarisFundos, f=null, img=null, n=2, larg=.15, liga=false, mao=false, vis=false, id=0, t=6, ult=0, ap=0;
-  if(innerWidth<=760){W=1050;g.width=640}else g.width=900; o.width=W;o.height=H;g.height=Math.round(g.width*H/W);
+  var tela=$('.bl-tela',s), cs=$$('canvas',tela), pj=$$('.bl-prj',s), cena=$('.bl-cena',s), bs=$$('[data-bl]',s), ps=$$('[data-prj]',s), r=$('#bl-larg'), out=$('output',s), diz=$('.bl-diz',s);
+  var W=1500,H=500, o=document.createElement('canvas'), x=o.getContext('2d'), u=document.createElement('canvas'), y=u.getContext('2d'), g=document.createElement('canvas'), F=window.AltarisFundos, f=null, img=null, n=2, larg=.15, k=0, alvo=0, mao=false, vis=false, id=0, t=6, ult=0, ap=0, VAO=.012;
+  if(innerWidth<=760){W=1050;g.width=640}else g.width=900; o.width=W;o.height=u.height=H;g.height=Math.round(g.width*H/W);
   try{f=F&&F.Fundo(g)}catch(e){} if(!f){img=new Image();img.onload=function(){desenha()};img.src='img/fundos/aurora.webp'}
+  function frase(c,w,px){c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=px*.18;c.font='600 '+px+'px Hanken,sans-serif';c.fillText('Santo é o Senhor',w/2,H*.53);c.shadowBlur=0}
+  function fundo(c,w){ /* enche w x H sem esticar */
+    var b=f?g:img; if(!b||!f&&!b.naturalWidth)return; var bw=f?g.width:b.naturalWidth, bh=f?g.height:b.naturalHeight, e=Math.max(w/bw,H/bh); c.drawImage(b,(bw-w/e)/2,(bh-H/e)/2,w/e,H/e,0,0,w,H)}
   function desenha(){
-    if(f){f.desenha({tipo:'aurora',cor1:'#1fd8a4',cor2:'#3a6bff',part:.35,palavra:'SANTO'},t);x.drawImage(g,0,0,W,H)}else if(img&&img.naturalWidth)x.drawImage(img,0,40,img.naturalWidth,img.naturalWidth*H/W,0,0,W,H);
-    x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=24;x.font='600 '+(W>1100?128:112)+'px Hanken,sans-serif';x.fillText('Santo é o Senhor',W/2,H*.53);x.shadowBlur=0;
-    var p=1/(n-(n-1)*larg);
-    for(var i=0;i<n;i++){var c=cs[i],w=Math.round(p*W);if(c.width!==w||c.height!==H){c.width=w;c.height=H}c.getContext('2d').drawImage(o,Math.round(i*p*(1-larg)*W),0,w,H,0,0,w,H)}
+    if(f)f.desenha({tipo:'aurora',cor1:'#1fd8a4',cor2:'#3a6bff',part:.35,palavra:'SANTO'},t);
+    var q=k*k*(3-2*k), e=larg*q, v=VAO*(1-q), p=(1-(n-1)*v)/(n-(n-1)*e), w=Math.round(p*W), px=W>1100?128:112;
+    if(k>0){fundo(x,W);frase(x,W,px)}
+    if(k<1){if(u.width!==w)u.width=w;fundo(y,w);frase(y,w,Math.round(Math.min(px,w*.112)))}
+    var a=(e*100).toFixed(2)+'%', d=((1-e)*100).toFixed(2)+'%';
+    for(var i=0;i<n;i++){
+      var c=cs[i], l=i*(p*(1-e)+v), z=c.getContext('2d'); if(c.width!==w||c.height!==H){c.width=w;c.height=H}
+      if(k<1){z.globalAlpha=1;z.drawImage(u,0,0)} if(k>0){z.globalAlpha=q;z.drawImage(o,Math.round(l*W),0,w,H,0,0,w,H)}
+      c.style.left=pj[i].style.left=l*100+'%'; c.style.width=pj[i].style.width=p*100+'%';
+      c.style.webkitMaskImage=c.style.maskImage=e<.001?'none':'linear-gradient(90deg,'+(i?'transparent,#000 '+a:'#000 0,#000 '+a)+','+(i<n-1?'#000 '+d+',transparent':'#000 '+d+',#000')+')';
+    }
   }
   function arruma(){
-    var p=1/(n-(n-1)*larg), e=(larg*100).toFixed(1)+'%', d=((1-larg)*100).toFixed(1)+'%'; cena.dataset.n=n; cena.classList.toggle('liga',liga);
-    cs.forEach(function(c,i){c.hidden=pj[i].hidden=i>=n;if(i>=n)return;var l=i*p*(1-larg)*100;c.style.left=l+'%';c.style.width=p*100+'%';pj[i].style.left=l+'%';pj[i].style.width=p*100+'%';
-      var m=liga?'linear-gradient(90deg,'+(i?'transparent,#000 '+e:'#000 0,#000 '+e)+','+(i<n-1?'#000 '+d+',transparent':'#000 '+d+',#000')+')':'none';c.style.webkitMaskImage=c.style.maskImage=m});
-    out.textContent=Math.round(larg*100)+'%'; marca(bs,bs[liga?1:0]); marca(ps,ps[n-2]); desenha();
+    cena.dataset.n=n; cena.classList.toggle('liga',!!alvo); cs.forEach(function(c,i){c.hidden=pj[i].hidden=i>=n});
+    out.textContent=Math.round(larg*100)+'%'; r.disabled=!alvo; diz.textContent=alvo?(n===2?'Os dois':'Os três')+' projetores formam uma imagem só.':'Cada projetor repete a imagem inteira.';
+    marca(bs,bs[alvo]); marca(ps,ps[n-2]); if(calmo)k=alvo; desenha();
   }
-  function passo(q){id=0;if(!vis||document.hidden)return;if(q-ult>32){t+=Math.min(.1,(q-ult)/1000)*.8;ult=q;desenha()}if(!calmo)id=requestAnimationFrame(passo)}
-  bs.forEach(function(b,i){b.addEventListener('click',function(){mao=true;clearTimeout(ap);liga=!!i;arruma()})});
+  function passo(q){id=0;if(!vis||document.hidden)return;if(q-ult>(k===alvo?32:12)){var dt=Math.min(.1,(q-ult)/1000);t+=dt*.8;ult=q;k=k<alvo?Math.min(alvo,k+dt/1.1):Math.max(alvo,k-dt/1.1);desenha()}if(!calmo)id=requestAnimationFrame(passo)}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){mao=true;clearTimeout(ap);alvo=i;arruma()})});
   ps.forEach(function(b,i){b.addEventListener('click',function(){mao=true;n=i+2;arruma()})});
   r.addEventListener('input',function(){larg=r.value/100;r.style.setProperty('--v',(r.value-5)/25*100+'%');arruma()});
   arruma(); if(document.fonts)document.fonts.load('600 128px Hanken').then(desenha);
-  quando(tela,function(v){vis=v;if(v&&!id){ult=0;id=requestAnimationFrame(passo)}clearTimeout(ap);if(v&&!mao)ap=setTimeout(function(){liga=true;arruma()},1900)},{threshold:.4});
+  quando(tela,function(v){vis=v;if(v&&!id){ult=0;id=requestAnimationFrame(passo)}clearTimeout(ap);if(v&&!mao)ap=setTimeout(function(){alvo=1;arruma()},2800)},{threshold:.4});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&!id)id=requestAnimationFrame(passo)});
 })();
 
@@ -195,7 +205,7 @@ function lista(vs){
     vs.slice(0,q||vs.length).forEach(function(v,i){
       var d=el('details','vs-i'), s=el('summary'), c=el('div','vs-c'); d.open=i<(q?1:2);
       s.append(el('b','',v.versao)); if(v.data){var t=el('time','',data(v.data));t.dateTime=v.data;s.append(t)} if(!i)s.append(el('em','','Versão atual'));
-      GR.forEach(function(g){if(!v[g[0]]||!v[g[0]].length)return;var x=el('div','vs-g g-'+g[0]),u=el('ul');x.append(el('h4','',g[1]),u);v[g[0]].forEach(function(l){u.append(el('li','',l))});c.append(x)});
+      GR.forEach(function(g){if(!v[g[0]]||!v[g[0]].length||q&&g[0]==='conhecidos')return;var x=el('div','vs-g g-'+g[0]),u=el('ul');x.append(el('h4','',g[1]),u);v[g[0]].forEach(function(l){u.append(el('li','',l))});c.append(x)});
       d.append(s,c);cx.append(d)});
   }); filtra(atual);
 }

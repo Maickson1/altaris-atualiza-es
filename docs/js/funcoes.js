@@ -10,7 +10,7 @@ var A=window.Altaris=window.Altaris||{};
 
 /* ---------------------------------------------------------------- funcoes */
 var dados=JSON.parse($('#fn-dados').textContent), nomes={}, W=1920, H=1036;
-var fn=$('#recursos'), tela=$('.fn-tela',fn), mundo=$('.fn-mundo',fn), anel=$('.fn-anel',fn), diz=$('.fn-pe b',fn), frase=$('.fn-pe span',fn), prova=$('.fn-teste',fn), bi=$('[data-inteira]',fn), bts=$$('[data-fn]',fn);
+var fn=$('#recursos'), tela=$('.fn-tela',fn), mundo=$('.fn-mundo',fn), anel=$('.fn-anel',fn), diz=$('.fn-pe b',fn), frase=$('.fn-pe span',fn), bi=$('[data-inteira]',fn), bts=$$('[data-fn]',fn);
 $$('.fn-abas [role=tab]',fn).forEach(function(t){nomes[t.id.slice(3)]=t.textContent.trim()});
 var ab='projecao', n=0, inteira=false, mao=calmo, vis=false, relogio=0, vez=0, TEMPO=6500;
 function camera(){
@@ -31,7 +31,7 @@ function relogioNovo(){
 }
 function mostra(a,i,sozinho){
   if(!sozinho)mao=true; ab=a;n=i; var d=dados[a][i], eu=++vez, u=endereco(d), velha=$('img:last-of-type',mundo);
-  marca(bts,bts.filter(function(b){return b.dataset.fn===a+':'+i})[0]); diz.textContent=d[1];frase.textContent=d[2];prova.hidden=!d[6];
+  marca(bts,bts.filter(function(b){return b.dataset.fn===a+':'+i})[0]); diz.textContent=d[1];frase.textContent=d[2];
   anel.classList.remove('on');
   function pronta(im){
     if(eu!==vez)return; $$('img',mundo).forEach(function(x){if(x!==im&&x!==velha)x.remove()});
@@ -143,7 +143,7 @@ A.funcao=function(a,i){trocaAba=true;clica('fa-'+a);trocaAba=false;primeira=fals
 var dl=$('#busca'), ci=$('#bs-texto'), ls=$('#bs-lista'), esc=$('.escuro'), itens=[], res=[], sel=0, antes=null;
 var limpa=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
 var vai=function(id){return function(){$(id).scrollIntoView({behavior:suave})}};
-[['Baixar o ALTARIS','#downloads','download instalar windows android apk'],['Recursos','#recursos','tudo funcoes'],['Câmeras no celular','#cameras','app altaris'],['Telão ao vivo','#telao','projetor fundos'],['Mixer de áudio','#audio','som ganho mudo atraso'],['Luzes','#luzes','iluminacao dmx efeitos'],['Integrações de luz','#integracoes','enttec open dmx art-net sacn'],['Automação','#automacao','macros'],['Altaris Controller','#controller','celular controle remoto'],['Comunidade','#comunidade','temas fontes fundos enviar'],['Como funciona','#como-funciona','wifi rede internet'],['Requisitos do sistema','#requisitos','windows android processador memoria'],['Atualizações','#atualizacoes','historico versoes mudancas'],['Suporte','#suporte','ajuda manual duvidas']].forEach(function(x){itens.push({n:x[0],g:'Ir para',b:limpa(x[0]+' '+x[2]),f:vai(x[1])})});
+[['Baixar o ALTARIS','#downloads','download instalar windows android apk'],['Recursos','#recursos','tudo funcoes'],['Vários computadores','#sessao','sessao pcs rede'],['Blending de projetores','#blending','juncao emenda dois tres projetor'],['Câmeras no celular','#cameras','app altaris'],['Telão ao vivo','#telao','projetor fundos'],['Mixer de áudio','#audio','som ganho mudo atraso'],['Luzes','#luzes','iluminacao dmx efeitos'],['Integrações de luz','#integracoes','enttec open dmx art-net sacn'],['Automação','#automacao','macros'],['Altaris Controller','#controller','celular controle remoto'],['Comunidade','#comunidade','temas fontes fundos enviar'],['Como funciona','#como-funciona','wifi rede internet'],['Requisitos do sistema','#requisitos','windows android processador memoria'],['Atualizações','#atualizacoes','historico versoes mudancas'],['Suporte','#suporte','ajuda manual duvidas']].forEach(function(x){itens.push({n:x[0],g:'Ir para',b:limpa(x[0]+' '+x[2]),f:vai(x[1])})});
 Object.keys(dados).forEach(function(a){dados[a].forEach(function(d,i){itens.push({n:d[1],g:nomes[a],b:limpa(d[1]+' '+d[2]+' '+nomes[a]),f:function(){A.funcao(a,i)}})})});
 itens.push({n:'Apagar as luzes do site',g:'Tecla B',b:'apagar as luzes do site blackout escuro',f:function(){apaga(true)}});
 function lista(){

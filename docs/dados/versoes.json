@@ -31,7 +31,7 @@
    "data": "2026-12-28",
    "melhorias": ["Modo seguro: se o programa travar, a próxima abertura entra protegida", "O registro guarda o ponto exato do travamento"],
    "correcoes": ["Travamento ao abrir em alguns computadores"],
-   "conhecidos": ["Se ainda travar ao abrir, abra de novo: o programa entra em modo seguro", "O instalador ainda não tem assinatura digital, e o Windows pode avisar ou bloquear", "DMX, Art-Net, sACN, NDI e MIDI ainda estão em validação com equipamentos físicos", "Junção de projetores ainda está em validação com dois projetores reais"]
+   "conhecidos": ["Se ainda travar ao abrir, abra de novo: o programa entra em modo seguro", "O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
   },
   {
    "versao": "3.0.0",
