@@ -26,14 +26,32 @@ function corre(el,ms){if(el.anda){el.anda.cancel();el.anda=null}if(ms&&el.animat
   addEventListener('scroll',function(){if(!pede)pede=requestAnimationFrame(ve)},{passive:true});ve();
 })();
 
-/* ---------------------------------------------------------------- varios computadores: a letra muda nos tres */
+/* ---------------------------------------------------------------- blending: cada projetor mostra o seu pedaco; na emenda a luz dos dois se soma */
 (function(){
-  var s=$('#sessao'); if(!s)return;
-  var bs=$$('[data-letra]',s), ts=$$('.pc-t',s), n=0, mao=calmo, vis=false, id=0;
-  function mostra(i){n=i;marca(bs,bs[i]);ts.forEach(function(t){$$('img',t).forEach(function(x,k){x.classList.toggle('on',k===i)})})}
-  function gira(){clearTimeout(id);if(vis&&!mao)id=setTimeout(function(){mostra((n+1)%3);gira()},4200)}
-  bs.forEach(function(b,i){b.addEventListener('click',function(){mao=true;clearTimeout(id);mostra(i)})});
-  quando($('.ss-cena',s),function(v){vis=v;gira()},{threshold:.35});
+  var s=$('#blending'); if(!s)return;
+  var tela=$('.bl-tela',s), cs=$$('canvas',tela), pj=$$('.bl-prj',s), cena=$('.bl-cena',s), bs=$$('[data-bl]',s), ps=$$('[data-prj]',s), r=$('#bl-larg'), out=$('output',s);
+  var W=1500,H=500, o=document.createElement('canvas'), x=o.getContext('2d'), g=document.createElement('canvas'), F=window.AltarisFundos, f=null, img=null, n=2, larg=.15, liga=false, mao=false, vis=false, id=0, t=6, ult=0, ap=0;
+  if(innerWidth<=760){W=1050;g.width=640}else g.width=900; o.width=W;o.height=H;g.height=Math.round(g.width*H/W);
+  try{f=F&&F.Fundo(g)}catch(e){} if(!f){img=new Image();img.onload=function(){desenha()};img.src='img/fundos/aurora.webp'}
+  function desenha(){
+    if(f){f.desenha({tipo:'aurora',cor1:'#1fd8a4',cor2:'#3a6bff',part:.35,palavra:'SANTO'},t);x.drawImage(g,0,0,W,H)}else if(img&&img.naturalWidth)x.drawImage(img,0,40,img.naturalWidth,img.naturalWidth*H/W,0,0,W,H);
+    x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=24;x.font='600 '+(W>1100?128:112)+'px Hanken,sans-serif';x.fillText('Santo é o Senhor',W/2,H*.53);x.shadowBlur=0;
+    var p=1/(n-(n-1)*larg);
+    for(var i=0;i<n;i++){var c=cs[i],w=Math.round(p*W);if(c.width!==w||c.height!==H){c.width=w;c.height=H}c.getContext('2d').drawImage(o,Math.round(i*p*(1-larg)*W),0,w,H,0,0,w,H)}
+  }
+  function arruma(){
+    var p=1/(n-(n-1)*larg), e=(larg*100).toFixed(1)+'%', d=((1-larg)*100).toFixed(1)+'%'; cena.dataset.n=n; cena.classList.toggle('liga',liga);
+    cs.forEach(function(c,i){c.hidden=pj[i].hidden=i>=n;if(i>=n)return;var l=i*p*(1-larg)*100;c.style.left=l+'%';c.style.width=p*100+'%';pj[i].style.left=l+'%';pj[i].style.width=p*100+'%';
+      var m=liga?'linear-gradient(90deg,'+(i?'transparent,#000 '+e:'#000 0,#000 '+e)+','+(i<n-1?'#000 '+d+',transparent':'#000 '+d+',#000')+')':'none';c.style.webkitMaskImage=c.style.maskImage=m});
+    out.textContent=Math.round(larg*100)+'%'; marca(bs,bs[liga?1:0]); marca(ps,ps[n-2]); desenha();
+  }
+  function passo(q){id=0;if(!vis||document.hidden)return;if(q-ult>32){t+=Math.min(.1,(q-ult)/1000)*.8;ult=q;desenha()}if(!calmo)id=requestAnimationFrame(passo)}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){mao=true;clearTimeout(ap);liga=!!i;arruma()})});
+  ps.forEach(function(b,i){b.addEventListener('click',function(){mao=true;n=i+2;arruma()})});
+  r.addEventListener('input',function(){larg=r.value/100;r.style.setProperty('--v',(r.value-5)/25*100+'%');arruma()});
+  arruma(); if(document.fonts)document.fonts.load('600 128px Hanken').then(desenha);
+  quando(tela,function(v){vis=v;if(v&&!id){ult=0;id=requestAnimationFrame(passo)}clearTimeout(ap);if(v&&!mao)ap=setTimeout(function(){liga=true;arruma()},1900)},{threshold:.4});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&vis&&!id)id=requestAnimationFrame(passo)});
 })();
 
 /* ---------------------------------------------------------------- mixer de audio que funciona */
