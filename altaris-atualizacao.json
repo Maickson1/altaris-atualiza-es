@@ -1,6 +1,6 @@
 {
-  "version": "3.0.1",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.0.1.exe",
-  "sha256": "91829951d8f14fadd1a89e9c29aee7d0cf6c41d79f5f092b513a81637b0335f1",
-  "notes": "Correção para computadores em que a 3.0.0 travava ao abrir. Se o programa travar, a próxima abertura entra em modo seguro e o registro guarda o ponto exato."
+  "version": "3.1.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.1.0.exe",
+  "sha256": "2565586f0d8b5e6effa9749d76ec33c0b635b599143bc90fed6d948ff966a6e9",
+  "notes": "Dois nomes que interagem nos fundos de palavra, 20 fundos para escrever, uma letra própria para cada fundo animado e destaques que combinam entre si."
 }
