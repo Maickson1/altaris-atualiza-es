@@ -8,17 +8,17 @@ var marca=function(l,x){l.forEach(function(y){y.setAttribute('aria-pressed',y===
 var liga=function(b,v){b.setAttribute('aria-pressed',!!v)};
 window.Altaris={capaCor:null};
 /* os refletores seguem o mouse; parado, voltam a danca deles */
-function holofote(caixa,p){
+function holofote(caixa,p,ref){
   var h={x:.5,y:.5,tx:.5,ty:.5,k:0,ate:0}; if(calmo||!p)return function(){};
-  caixa.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=caixa.getBoundingClientRect();h.tx=(e.clientX-r.left)/r.width;h.ty=(e.clientY-r.top)/r.height;h.ate=performance.now()+2600},{passive:true});
+  caixa.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=(ref||caixa).getBoundingClientRect();h.tx=(e.clientX-r.left)/r.width;h.ty=(e.clientY-r.top)/r.height;h.ate=performance.now()+2600},{passive:true});
   caixa.addEventListener('pointerleave',function(){h.ate=0});
   return function(dt){var q=performance.now()<h.ate?1:0;h.k+=(q-h.k)*Math.min(1,dt*(q?3.2:1.3));h.x+=(h.tx-h.x)*Math.min(1,dt*4.5);h.y+=(h.ty-h.y)*Math.min(1,dt*4.5);if(h.k>.003)A.mira(p,h.x,h.y,h.k)};
 }
 
 /* roda so o que esta na tela; se a placa nao acompanha, diminui o desenho */
 function vivo(caixa,desenha,telas,maximo){
-  var vis=false,id=0,t=calmo?6:Math.random()*4,ult=0,soma=0,n=0,k=1, v={parado:calmo,t:function(){return t}};
-  function mede(){(telas||[]).forEach(function(c){var r=c.getBoundingClientRect();if(!r.width)return;var m=Math.min(maximo||1920,r.width*Math.min(devicePixelRatio||1,2))*k,w=Math.max(2,Math.round(m)),h=Math.max(2,Math.round(m*r.height/r.width));if(Math.abs(c.width-w)>2||Math.abs(c.height-h)>2){c.width=w;c.height=h}})}
+  var vis=false,id=0,t=calmo?6:Math.random()*4,ult=0,soma=0,n=0,k=1, v={parado:calmo,escala:1,t:function(){return t}};
+  function mede(){(telas||[]).forEach(function(c){var r={width:c.offsetWidth,height:c.offsetHeight};if(!r.width)return;var m=Math.min(maximo||1920,r.width*Math.min(devicePixelRatio||1,2)*v.escala)*k,w=Math.max(2,Math.round(m)),h=Math.max(2,Math.round(m*r.height/r.width));if(Math.abs(c.width-w)>2||Math.abs(c.height-h)>2){c.width=w;c.height=h}})}
   function passo(x){
     id=0; if(!vis||document.hidden)return; var dt=ult?Math.min(.1,(x-ult)/1000):0; ult=x;
     if(!v.parado)t+=dt; desenha(t,dt);
@@ -31,7 +31,7 @@ function vivo(caixa,desenha,telas,maximo){
   document.addEventListener('visibilitychange',v.pede); addEventListener('resize',v.mede); return v;
 }
 function palco(id,cena){var c=$(id);try{var p=A&&A.Palco(c,cena);if(p){p.carregado.then(function(){c.classList.add('pronta')},function(){});c.addEventListener('webglcontextlost',function(){c.classList.remove('pronta')});}return p}catch(e){return null}}
-function mouse(caixa,p){if(p&&!calmo&&matchMedia('(hover:hover)').matches)caixa.addEventListener('pointermove',function(e){var r=caixa.getBoundingClientRect();p.mouse=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]},{passive:true})}
+function mouse(caixa,p,ref){if(p&&!calmo&&matchMedia('(hover:hover)').matches)caixa.addEventListener('pointermove',function(e){var r=(ref||caixa).getBoundingClientRect();p.mouse=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1]},{passive:true})}
 function tela2d(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function imagem(u){var i=new Image();i.decoding='async';i.src=u;return i}
 function cobre(x,i,w,h){var iw=i.videoWidth||i.naturalWidth||i.width,ih=i.videoHeight||i.naturalHeight||i.height;if(!iw)return;var s=Math.max(w/iw,h/ih);x.drawImage(i,(w-iw*s)/2,(h-ih*s)/2,iw*s,ih*s)}
@@ -39,11 +39,11 @@ function cobre(x,i,w,h){var iw=i.videoWidth||i.naturalWidth||i.width,ih=i.videoH
 /* ---------------------------------------------------------------- capa */
 var SL=[
  {v:'aurora',n:'O céu anuncia',b:'#1fae8a',c:['#22ffb0','#3aa0ff'],mov:'holofotes',abre:.5},
- {v:'fogo',n:'Acende em nós',b:'#ff6a1f',c:['#ff5a12','#ffb040'],mov:'cruzar',abre:.1},
- {v:'trigo',n:'Meu pastor',b:'#d99a2b',c:['#ffc864','#ff9a2e'],mov:'oito',abre:.45},
- {v:'palco',n:'Toda a terra',b:'#7a5cff',c:['#8a4dff','#ff3fb4'],mov:'varredura',abre:.2}];
+ {v:'palco',n:'Toda a terra',b:'#7a5cff',c:['#8a4dff','#ff3fb4'],mov:'varredura',abre:.2},
+ {v:'fogo',n:'Acende em nós',b:'#ff6a1f',c:['#ff5a12','#ffb040'],mov:'cruzar',abre:.1}]; /* mesma ordem das telas img/sessao/p0..2 e l0..2 */
 (function(){
-  var caixa=$('.palco .fixo'), p=palco('#cena-capa','culto'), src=tela2d(1280,720), x=src.getContext('2d',{alpha:false}), n=0, ant=0, k=1, prox=$('[data-proxima]'), bp=$('[data-pausa]'), dono=!calmo, relogio=0, alvo=holofote(caixa,p);
+  var caixa=$('.palco .fixo'), p=palco('#cena-capa','culto'), src=tela2d(1280,720), x=src.getContext('2d',{alpha:false}), n=0, ant=0, k=1, prox=$('[data-proxima]'), bp=$('[data-pausa]'), dono=!calmo, relogio=0, alvo=holofote(caixa,p,$('.foto-palco'));
+  if(!p){$('.proxima',caixa).hidden=true;return} /* sem placa de video a foto fica parada, entao as outras telas tambem */
   SL.forEach(function(s){s.img=imagem('img/palco/'+s.v+'.webp');s.cor=s.c.map(function(c){return A?A.hex(c):0})});
   function clipe(s){if(!s.video){s.video=document.createElement('video');s.video.muted=s.video.loop=s.video.playsInline=true;s.video.setAttribute('muted','');s.video.setAttribute('playsinline','');s.video.preload='auto';s.video.src='video/'+s.v+'.mp4'}return s.video}
   function quadro(s){var v=s.video;return v&&v.readyState>1&&(v.currentTime>0||!v.paused)?v:s.img.complete&&s.img.naturalWidth?s.img:null}
@@ -54,11 +54,13 @@ var SL=[
     r.mov=a.mov;r.abre=a.abre; A.aplica(p,t,r);
     if(e>0){var g=p.luz.map(function(l){return l.a});r.mov=b.mov;r.abre=b.abre;A.aplica(p,t,r);p.luz.forEach(function(l,i){l.a=g[i]+(l.a-g[i])*suave(k*1.0)})}
     alvo(dt); p.desenha(t); if(k>=1&&a!==b&&a.video){a.video.pause();ant=n}
-  },[$('#cena-capa')],estreita.matches?1100:1920);
-  mouse(caixa,p);
+  },[$('#cena-capa')],estreita.matches?2100:1920);
+  mouse(caixa,p,$('.foto-palco'));
+  if(p&&v){p.escala=function(x){v.escala=x;v.mede()};Altaris.capa=p}
   function toca(){clearTimeout(relogio);if(!dono||!v||!v.vis||document.hidden){SL.forEach(function(s){if(s.video)s.video.pause()});return}
     var q=clipe(SL[n]).play();if(q&&q.catch)q.catch(function(){}); relogio=setTimeout(function(){clipe(SL[(n+1)%SL.length]);relogio=setTimeout(avanca,3500)},5000)}
   function avanca(){ant=n;n=(n+1)%SL.length;k=0;var d=SL[(n+1)%SL.length];$('img',prox).src='img/palco/'+d.v+'-p.webp';$('b',prox).textContent=d.n;Altaris.capaCor=SL[n].b;if(Altaris.pinta)Altaris.pinta();
+    $$('.ab-pcs .pc-p img,.ab-pcs .pc-l img').forEach(function(m){m.classList.toggle('on',m.getAttribute('src').slice(-6,-5)===''+n)});
     if(dono&&SL[n].video)SL[n].video.currentTime=0; toca(); if(v)v.pede()}
   Altaris.capaCor=SL[0].b;
   if(v){v.muda=toca;p.carregado.then(function(){v.mede()},function(){})}
@@ -151,13 +153,13 @@ $$('[role=tablist]').forEach(function(l){var ts=$$('[role=tab]',l);function vai(
   new IntersectionObserver(function(l){vis=l[l.length-1].isIntersecting;if(!vis&&!v.muted){v.muted=true;pinta()}toca()},{threshold:.15}).observe(v);
   document.addEventListener('visibilitychange',toca);
   function pinta(){liga(som,!v.muted);som.textContent=v.muted?'Ouvir a música':'Tirar o som'}
-  som.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){parado=false;est();if(!v.getAttribute('src')){vis=true}v.currentTime=0}pinta();toca()});
+  som.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){dispatchEvent(new Event('altaris-som'));parado=false;est();if(!v.getAttribute('src')){vis=true}v.currentTime=0}pinta();toca()});
   bp.addEventListener('click',function(){parado=!parado;est();toca()});
 })();
 
 /* ---------------------------------------------------------------- Controller comanda o palco */
 (function(){
-  var s=$('#controle'),p=palco('#cena-comando','culto'),src=tela2d(1024,576),x=src.getContext('2d',{alpha:false}),fc=tela2d(1024,576),f=null; try{f=F&&F.Fundo(fc)}catch(e){}
+  var s=$('#controller'),p=palco('#cena-comando','culto'),src=tela2d(1024,576),x=src.getContext('2d',{alpha:false}),fc=tela2d(1024,576),f=null; try{f=F&&F.Fundo(fc)}catch(e){}
   var ap=$('.ap-tela canvas',s),ax=ap.getContext('2d'),sel=$('.ap-tela b',s),diz=$('.com-diz',s),fotos={};
   $$('[data-cam]',s).forEach(function(b){fotos[b.dataset.cam]=$('img',b)}); var logo=imagem('img/simbolo.webp');
   var fundo={tipo:'aurora',cor1:'#2f6bff',cor2:'#8a3cff',part:.5,palavra:'SANTO'},fa=null,fk=1, e={modo:'cam',cam:'violao',letra:'',alto:false,conta:0,letreiro:false,logo:false,preta:false,cor:null,mov:'holofotes',luz:'',geral:1,black:false}, geral=1, cor=null, camAnt=null, ck=1;

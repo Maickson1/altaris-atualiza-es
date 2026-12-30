@@ -10,7 +10,7 @@ var A=window.Altaris=window.Altaris||{};
 
 /* ---------------------------------------------------------------- funcoes */
 var dados=JSON.parse($('#fn-dados').textContent), nomes={}, W=1920, H=1036;
-var fn=$('#funcoes'), tela=$('.fn-tela',fn), mundo=$('.fn-mundo',fn), anel=$('.fn-anel',fn), diz=$('.fn-pe b',fn), frase=$('.fn-pe span',fn), bi=$('[data-inteira]',fn), bts=$$('[data-fn]',fn);
+var fn=$('#recursos'), tela=$('.fn-tela',fn), mundo=$('.fn-mundo',fn), anel=$('.fn-anel',fn), diz=$('.fn-pe b',fn), frase=$('.fn-pe span',fn), bi=$('[data-inteira]',fn), bts=$$('[data-fn]',fn);
 $$('.fn-abas [role=tab]',fn).forEach(function(t){nomes[t.id.slice(3)]=t.textContent.trim()});
 var ab='projecao', n=0, inteira=false, mao=calmo, vis=false, relogio=0, vez=0, TEMPO=6500;
 function camera(){
@@ -57,8 +57,6 @@ var x0=null;tela.addEventListener('touchstart',function(e){x0=e.touches[0].clien
 addEventListener('resize',camera); camera();
 var primeira=true; quando(fn,function(v){vis=v;if(v&&primeira){primeira=false;if(!vez)mostra(ab,n,true)}else relogioNovo()},{threshold:.25});
 A.funcao=function(a,i){trocaAba=true;clica('fa-'+a);trocaAba=false;primeira=false;mostra(a,i||0);fn.scrollIntoView({behavior:suave})};
-/* "Ver todas as funcoes" abre a aba da parte que a pessoa estava olhando */
-$('[data-funcoes]').addEventListener('click',function(e){e.preventDefault();var ps=$$('.passos li'),k=ps.findIndex(function(p){return p.classList.contains('aqui')});A.funcao(['transmissao','projecao','biblia','iluminacao','macros'][k]||'projecao')});
 
 /* ---------------------------------------------------------------- comunidade */
 (function(){
@@ -145,7 +143,7 @@ $('[data-funcoes]').addEventListener('click',function(e){e.preventDefault();var 
 var dl=$('#busca'), ci=$('#bs-texto'), ls=$('#bs-lista'), esc=$('.escuro'), itens=[], res=[], sel=0, antes=null;
 var limpa=function(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
 var vai=function(id){return function(){$(id).scrollIntoView({behavior:suave})}};
-[['Baixar o ALTARIS','#baixar','download instalar windows android'],['Funções','#funcoes','tudo recursos'],['Comunidade','#comunidade','temas fontes fundos enviar'],['Câmeras','#cameras','celular app'],['Telão','#telao','projetor'],['Luzes','#luzes','iluminacao dmx efeitos'],['Controller','#controle','celular controle remoto']].forEach(function(x){itens.push({n:x[0],g:'Ir para',b:limpa(x[0]+' '+x[2]),f:vai(x[1])})});
+[['Baixar o ALTARIS','#downloads','download instalar windows android apk'],['Recursos','#recursos','tudo funcoes'],['Vários computadores','#sessao','sessao pcs rede'],['Blending de projetores','#blending','juncao emenda dois tres projetor'],['Câmeras no celular','#cameras','app altaris'],['Telão ao vivo','#telao','projetor fundos'],['Mixer de áudio','#audio','som ganho mudo atraso'],['Luzes','#luzes','iluminacao dmx efeitos'],['Integrações de luz','#integracoes','enttec open dmx art-net sacn'],['Automação','#automacao','macros'],['Altaris Controller','#controller','celular controle remoto'],['Comunidade','#comunidade','temas fontes fundos enviar'],['Como funciona','#como-funciona','wifi rede internet'],['Requisitos do sistema','#requisitos','windows android processador memoria'],['Atualizações','#atualizacoes','historico versoes mudancas'],['Suporte','#suporte','ajuda manual duvidas']].forEach(function(x){itens.push({n:x[0],g:'Ir para',b:limpa(x[0]+' '+x[2]),f:vai(x[1])})});
 Object.keys(dados).forEach(function(a){dados[a].forEach(function(d,i){itens.push({n:d[1],g:nomes[a],b:limpa(d[1]+' '+d[2]+' '+nomes[a]),f:function(){A.funcao(a,i)}})})});
 itens.push({n:'Apagar as luzes do site',g:'Tecla B',b:'apagar as luzes do site blackout escuro',f:function(){apaga(true)}});
 function lista(){
@@ -174,7 +172,7 @@ var titulo=document.title; document.addEventListener('visibilitychange',function
 /* ---------------------------------------------------------------- fader: mostra e muda a parte da pagina */
 (function(){
   var f=$('.fader'), t=$('.fd-trilho',f), b=$('.fd-botao',f), nome=$('span',b), some=0, arrasta=false;
-  var secs=[['.capa','Início'],['#cameras','Câmeras'],['#programa','Programa'],['#telao','Telão'],['#letras','Letras'],['#luzes','Luzes'],['#musica','Música'],['#controle','Controller'],['#funcoes','Funções'],['#comunidade','Comunidade'],['#baixar','Baixar']].map(function(x){return {e:$(x[0]),n:x[1],i:t.appendChild(document.createElement('i'))}});
+  var secs=[['#inicio','Início'],['#sessao','Vários PCs'],['#blending','Blending'],['#recursos','Recursos'],['#telao','Telão'],['#letras','Letras'],['#cameras','Câmeras'],['#audio','Áudio'],['#luzes','Luzes'],['#musica','Música'],['#automacao','Automação'],['#controller','Controller'],['#comunidade','Comunidade'],['#como-funciona','Como funciona'],['#requisitos','Requisitos'],['#downloads','Downloads'],['#atualizacoes','Atualizações'],['#suporte','Suporte']].map(function(x){return {e:$(x[0]),n:x[1],i:t.appendChild(document.createElement('i'))}});
   function mede(){var m=document.documentElement.scrollHeight-innerHeight;secs.forEach(function(s){s.y=Math.min(m,s.e.getBoundingClientRect().top+scrollY);s.i.style.top=s.y/m*100+'%'});return m}
   function poe(){var m=document.documentElement.scrollHeight-innerHeight,a=secs[0];b.style.transform='translateY('+(scrollY/m*f.clientHeight).toFixed(1)+'px)';f.classList.toggle('on',scrollY>innerHeight*.5);secs.forEach(function(s){if(s.e.getBoundingClientRect().top<innerHeight*.5)a=s});if(nome.textContent!==a.n)nome.textContent=a.n}
   function puxa(e){var r=f.getBoundingClientRect();scrollTo({top:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'})}
