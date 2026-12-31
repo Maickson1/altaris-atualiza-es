@@ -2,15 +2,15 @@
  "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
  "arquivos": {
   "pc": {
-   "versao": "3.2.0",
+   "versao": "3.3.0",
    "data": "2026-12-30",
-   "bytes": 92666854,
-   "sha256": "46396d0622787ae5429b828e8164bd21c7be484cd72a267c826d7e82ed4a70e2"
+   "bytes": 92750947,
+   "sha256": "c1f3b8961d970ec33dc734b0f24ee543c1a8baf81e401f1aedc7f2d55fb2a0d8"
   },
   "pc_zip": {
-   "versao": "3.2.0",
-   "bytes": 92667060,
-   "sha256": "9482e5bf6ef62482b177e07ed3f56e70d23a48557b2f56e2da3ef36e939b9669"
+   "versao": "3.3.0",
+   "bytes": 92751153,
+   "sha256": "056381c26920715a68caafb24129f4983c5e99e049f7d750c13336d5cf3c54e7"
   },
   "altaris": {
    "versao": "0.8.0",
@@ -26,6 +26,13 @@
   }
  },
  "versoes": [
+  {
+   "versao": "3.3.0",
+   "data": "2026-12-30",
+   "novos": ["Transmitir a tela de retorno direto para Chromecast, Google TV e TVs com Google Cast, sem abrir navegador", "Várias TVs ao mesmo tempo, com conexão automática ao abrir o programa", "Retorno em outras TVs pela tela sem fio do Windows"],
+   "melhorias": ["Tamanho, cores e itens do retorno na TV ajustados à parte"],
+   "conhecidos": ["O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
+  },
   {
    "versao": "3.2.0",
    "data": "2026-12-30",

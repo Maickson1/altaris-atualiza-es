@@ -1,6 +1,6 @@
 {
-  "version": "3.2.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.2.0.exe",
-  "sha256": "46396d0622787ae5429b828e8164bd21c7be484cd72a267c826d7e82ed4a70e2",
-  "notes": "Letra nova Contornos, fundo claro Luz da janela, 9 contagens novas (agora são 17) e o botão Contagem na aba Projeção."
+  "version": "3.3.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.3.0.exe",
+  "sha256": "c1f3b8961d970ec33dc734b0f24ee543c1a8baf81e401f1aedc7f2d55fb2a0d8",
+  "notes": "Transmitir o retorno direto para a TV: Chromecast, Google TV e TVs com Google Cast, sem abrir navegador. Para outras TVs, a tela sem fio do Windows."
 }
