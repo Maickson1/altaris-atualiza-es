@@ -1,6 +1,6 @@
 {
-  "version": "3.3.0",
-  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.3.0.exe",
-  "sha256": "c1f3b8961d970ec33dc734b0f24ee543c1a8baf81e401f1aedc7f2d55fb2a0d8",
-  "notes": "Transmitir o retorno direto para a TV: Chromecast, Google TV e TVs com Google Cast, sem abrir navegador. Para outras TVs, a tela sem fio do Windows."
+  "version": "3.4.0",
+  "url": "https://raw.githubusercontent.com/Maickson1/altaris-atualiza-es/main/versoes/ALTARIS-Instalador-3.4.0.exe",
+  "sha256": "7ddc49b45541407381ec5e6da28dff486fbed2431d9f5754f63a291f425269b0",
+  "notes": "Ajustes do primeiro culto: a letra animada não trava mais na passagem, o retorno acompanha o telão, botão Encerrar apresentação (F8), Limpar texto mantém o fundo da música, vídeo e imagem também no retorno e o fundo Só a letra."
 }

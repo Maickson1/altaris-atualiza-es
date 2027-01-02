@@ -2,15 +2,15 @@
  "como_atualizar": "Acrescente um bloco no comeco de \"versoes\" (versao, data, novos, melhorias, correcoes, conhecidos) e troque os dados de \"arquivos\". O site le este arquivo sozinho.",
  "arquivos": {
   "pc": {
-   "versao": "3.3.0",
-   "data": "2026-12-30",
-   "bytes": 92750947,
-   "sha256": "c1f3b8961d970ec33dc734b0f24ee543c1a8baf81e401f1aedc7f2d55fb2a0d8"
+   "versao": "3.4.0",
+   "data": "2027-01-02",
+   "bytes": 92786301,
+   "sha256": "7ddc49b45541407381ec5e6da28dff486fbed2431d9f5754f63a291f425269b0"
   },
   "pc_zip": {
-   "versao": "3.3.0",
-   "bytes": 92751153,
-   "sha256": "056381c26920715a68caafb24129f4983c5e99e049f7d750c13336d5cf3c54e7"
+   "versao": "3.4.0",
+   "bytes": 92786507,
+   "sha256": "41c51d15177e01c152516ae060e58d6134e7709eb21d5cb85cd88900f9984a1d"
   },
   "altaris": {
    "versao": "0.8.0",
@@ -26,6 +26,14 @@
   }
  },
  "versoes": [
+  {
+   "versao": "3.4.0",
+   "data": "2027-01-02",
+   "novos": ["Botão Encerrar apresentação, com atalho F8: a letra ou a Bíblia sai do telão e do retorno", "Passar o vídeo ou a imagem também na tela de retorno, junto com o telão", "Fundo Só a letra: o telão apaga e mostra apenas o texto, normal ou animado"],
+   "melhorias": ["Limpar texto tira só a letra: o fundo da música continua", "Tela de retorno mostra a hora enquanto passa uma mídia", "Letra animada preparada antes, sem parar o telão"],
+   "correcoes": ["Demora na passagem da letra normal para a animada", "Tela de retorno atrasada em relação ao telão"],
+   "conhecidos": ["O instalador não tem assinatura digital, e o Windows pode avisar ou bloquear"]
+  },
   {
    "versao": "3.3.0",
    "data": "2026-12-30",
